@@ -693,7 +693,7 @@ class Ui_FormHome(object):
         self.scrollArea_id.setWidgetResizable(True)
         self.scrollAreaWidgetContents = QWidget()
         self.scrollAreaWidgetContents.setObjectName(u"scrollAreaWidgetContents")
-        self.scrollAreaWidgetContents.setGeometry(QRect(0, 0, 72, 18))
+        self.scrollAreaWidgetContents.setGeometry(QRect(0, 0, 1034, 523))
         self.verticalLayout_7 = QVBoxLayout(self.scrollAreaWidgetContents)
         self.verticalLayout_7.setObjectName(u"verticalLayout_7")
         self.scrollArea_id.setWidget(self.scrollAreaWidgetContents)
@@ -940,12 +940,12 @@ class Ui_FormHome(object):
         self.verticalLayout_16 = QVBoxLayout(self.widget_11)
         self.verticalLayout_16.setObjectName(u"verticalLayout_16")
         self.verticalLayout_16.setContentsMargins(9, 9, 9, 9)
-        self.widget_12 = QWidget(self.widget_11)
-        self.widget_12.setObjectName(u"widget_12")
-        self.horizontalLayout_11 = QHBoxLayout(self.widget_12)
+        self.widget_quiz_status = QWidget(self.widget_11)
+        self.widget_quiz_status.setObjectName(u"widget_quiz_status")
+        self.horizontalLayout_11 = QHBoxLayout(self.widget_quiz_status)
         self.horizontalLayout_11.setObjectName(u"horizontalLayout_11")
         self.horizontalLayout_11.setContentsMargins(0, 0, 0, 0)
-        self.label_message = QLabel(self.widget_12)
+        self.label_message = QLabel(self.widget_quiz_status)
         self.label_message.setObjectName(u"label_message")
         self.label_message.setStyleSheet(u"font: 30pt \"Biscuit Glitch\"; \n"
 "color: rgb(87, 227, 137);")
@@ -957,14 +957,14 @@ class Ui_FormHome(object):
 
         self.horizontalLayout_11.addItem(self.horizontalSpacer_7)
 
-        self.label_score = QLabel(self.widget_12)
+        self.label_score = QLabel(self.widget_quiz_status)
         self.label_score.setObjectName(u"label_score")
         self.label_score.setStyleSheet(u"font: 25pt \"Biscuit Glitch\"; color: rgb(249, 240, 107);")
         self.label_score.setAlignment(Qt.AlignCenter)
 
         self.horizontalLayout_11.addWidget(self.label_score)
 
-        self.label_message_2 = QLabel(self.widget_12)
+        self.label_message_2 = QLabel(self.widget_quiz_status)
         self.label_message_2.setObjectName(u"label_message_2")
         self.label_message_2.setStyleSheet(u"font: 25pt \"Biscuit Glitch\"; color: #FFF;")
         self.label_message_2.setAlignment(Qt.AlignCenter)
@@ -975,7 +975,7 @@ class Ui_FormHome(object):
 
         self.horizontalLayout_11.addItem(self.horizontalSpacer_8)
 
-        self.btn_retake = QPushButton(self.widget_12)
+        self.btn_retake = QPushButton(self.widget_quiz_status)
         self.btn_retake.setObjectName(u"btn_retake")
         self.btn_retake.setMinimumSize(QSize(170, 50))
         self.btn_retake.setMaximumSize(QSize(16777215, 50))
@@ -998,7 +998,7 @@ class Ui_FormHome(object):
         self.horizontalLayout_11.addWidget(self.btn_retake)
 
 
-        self.verticalLayout_16.addWidget(self.widget_12)
+        self.verticalLayout_16.addWidget(self.widget_quiz_status)
 
 
         self.verticalLayout_18.addWidget(self.widget_11)
@@ -1082,7 +1082,7 @@ class Ui_FormHome(object):
         self.scrollArea_quiz_answer.setAlignment(Qt.AlignLeading|Qt.AlignLeft|Qt.AlignTop)
         self.scrollAreaWidgetContents_5 = QWidget()
         self.scrollAreaWidgetContents_5.setObjectName(u"scrollAreaWidgetContents_5")
-        self.scrollAreaWidgetContents_5.setGeometry(QRect(0, 0, 100, 30))
+        self.scrollAreaWidgetContents_5.setGeometry(QRect(0, 0, 1038, 558))
         self.verticalLayout_4 = QVBoxLayout(self.scrollAreaWidgetContents_5)
         self.verticalLayout_4.setObjectName(u"verticalLayout_4")
         self.scrollArea_quiz_answer.setWidget(self.scrollAreaWidgetContents_5)

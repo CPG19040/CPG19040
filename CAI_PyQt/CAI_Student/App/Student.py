@@ -85,7 +85,7 @@ class Student:
         conn.close()
         return tuple([""] * 10)
 
-    def get_quiz_status(self, studentid):
+    def get_quiz_status(self, studentid, gradingperiod):
         query = """
             SELECT
                 CASE
@@ -112,10 +112,11 @@ class Student:
                 AND Q.GRADINGPERIOD = QS.GRADINGPERIOD
                 AND Q.LESSONID = QS.LESSONID
             WHERE S.STUDENTID = %s
+                AND Q.GRADINGPERIOD = %s
                 AND Q.PUBLISH = TRUE;
         """
 
-        record = self.db_tools.fetch_all(query, (studentid,))
+        record = self.db_tools.fetch_all(query, (studentid, gradingperiod))
 
         if record:
             return record[0]['quiz_status'] == 'Completed', record[0]

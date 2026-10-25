@@ -195,39 +195,59 @@ class Controller:
 
     def handle_nav_click(self, button, index):
         sid = self.settings.value("studentid")
-        isTaken, record = Student().get_quiz_status(sid)
 
         # Take Quiz
-        if index == 1:
+        if index == 1 and self.GRADING_PERIOD > 0:
+            isTaken, record = Student().get_quiz_status(sid, self.GRADING_PERIOD)
+
             if isTaken:
                 index = 2
                 self.displayQuizAnswers()
+                self.ui.label_score.setText(f"{record.get('quizscore')}/{record.get('totalscore')}")
             else:
                 self.displayQuiz()
 
         elif index == 4:
             self.display_myscores()
 
-        self.ui.label_score.setText(f"{record.get('quizscore')}/{record.get('totalscore')}")
-
         self.slide_to_page(index)
         button.setChecked(True)
 
     def slide_to_page(self, index):
+
+        if self.GRADING_PERIOD > 0:
+            sid = self.settings.value("studentid")
+            isTaken, record = Student().get_quiz_status(sid, self.GRADING_PERIOD)
+
+            if index == 101:
+                index = 1  # Back to [Take Quiz]
+                self.displayQuiz()
+
+            elif index == 1:
+                if isTaken:
+                    index = 2  # Redirect to Review Answers if already taken
+                    self.ui.label_score.setText(f"{record.get('quizscore')}/{record.get('totalscore')}")
+                    self.displayQuizAnswers()
+                else:
+                    self.displayQuiz()
+
+            elif index == 2:
+                if isTaken:
+                    self.ui.label_score.setText(f"{record.get('quizscore')}/{record.get('totalscore')}")
+                    self.displayQuizAnswers()
+                else:
+                    index = 1
+                    self.displayQuiz()
+
+        else:
+            if index in [1, 2, 101]:
+                index = 1  # off-season
+            self.setEmptyQuiz_UI()
+
         stack = self.ui.stackedWidget
-        
+
         if stack.currentIndex() == index:
             return
-
-        if index == 101:
-            index = 1 # Back to [Take Quiz]
-            self.displayQuiz()
-
-        elif index == 2:
-            sid = self.settings.value("studentid")
-            _, record = Student().get_quiz_status(sid)
-            self.ui.label_score.setText(f"{record.get('quizscore')}/{record.get('totalscore')}")
-            self.displayQuizAnswers()
 
         current_page = stack.currentWidget()
         next_page = stack.widget(index)
@@ -256,6 +276,20 @@ class Controller:
 
         self.anim_group.finished.connect(lambda: stack.setCurrentIndex(index))
         self.anim_group.start()
+
+    def setEmptyQuiz_UI(self):
+        self.ui.btnSubmitQuiz.setVisible(False)
+                
+        tabs_to_check = [
+            "Indentification",
+            "Multiple Choice",
+            "True or False"
+        ]
+
+        for tab_name in tabs_to_check:
+            index = self.util.find_tab_by_name(self.ui.tabWidget_quiz, tab_name)
+            if index != -1:
+                self.ui.tabWidget_quiz.removeTab(index)
 
     def logout(self):
         confirm_msg = f"Are you sure you want to log out?"
@@ -417,17 +451,16 @@ class Controller:
             self.ui.btnSubmitQuiz.setVisible(True)
             self.ui.tabWidget_quiz.removeTab(3) # Empty quiz tab page
                 
-        index = self.util.find_tab_by_name(self.ui.tabWidget_quiz, "Indentification")
-        if index != -1 and not record_id:
-            self.ui.tabWidget_quiz.removeTab(index)
+        tabs_to_check = [
+            ("Indentification", record_id),
+            ("Multiple Choice", record_mc),
+            ("True or False", record_tf)
+        ]
 
-        index = self.util.find_tab_by_name(self.ui.tabWidget_quiz, "Multiple Choice")
-        if index != -1 and not record_mc:
-            self.ui.tabWidget_quiz.removeTab(index)
-
-        index = self.util.find_tab_by_name(self.ui.tabWidget_quiz, "True or False")
-        if index != -1 and not record_tf:
-            self.ui.tabWidget_quiz.removeTab(index)
+        for tab_name, record in tabs_to_check:
+            index = self.util.find_tab_by_name(self.ui.tabWidget_quiz, tab_name)
+            if index != -1 and not record:
+                self.ui.tabWidget_quiz.removeTab(index)
 
         for row in record_id:
             quiz = Quiz("ID")
@@ -497,33 +530,26 @@ class Controller:
             if widget is not None:
                 widget.deleteLater()
 
-        student_id = self.settings.value("studentid")
-        record = qUtils.retrieve_quiz_answer(student_id)
-        itemCnt = 1
-        NUM_COLUMNS = 3
+        student_id  = self.settings.value("studentid")
+        record      = qUtils.retrieve_quiz_answer(student_id)
+        itemCnt     = 1
 
         for row in record:
             quiz = Quiz("RV")
-            quiz.idKey = row.get("idkey")
-            quiz.quiznumber = row.get("quiznumber")
-            quiz.gradingperiod = row.get("gradingperiod")
-            quiz.lessonid = row.get("lessonid")
-            quiz.itemno = row.get("itemno", "")
-            quiz.itemnoCnt = itemCnt
-            quiz.question = row.get("question", "")
-            quiz.user_answer = row.get("user_answer", "")
+            quiz.idKey          = row.get("idkey")
+            quiz.quiznumber     = row.get("quiznumber")
+            quiz.gradingperiod  = row.get("gradingperiod")
+            quiz.lessonid       = row.get("lessonid")
+            quiz.itemno         = row.get("itemno", "")
+            quiz.itemnoCnt      = itemCnt
+            quiz.question       = row.get("question", "")
+            quiz.user_answer    = row.get("user_answer", "")
             quiz.correct_answer = row.get("correct_answer", "")
-            quiz.remarks = row.get("remarks", "")
-            quiz.imageQ = row.get("imagequestion", None)
+            quiz.remarks        = row.get("remarks", "")
+            quiz.imageQ         = row.get("imagequestion", None)
             quiz.displayAttributes()
             self.quiz_cards.append(quiz)
             layout.addWidget(quiz)
-
-            index = itemCnt - 1
-            grid_row = index // NUM_COLUMNS
-            grid_col = index % NUM_COLUMNS
-
-            # layout.addWidget(quiz)
 
             itemCnt += 1
 
