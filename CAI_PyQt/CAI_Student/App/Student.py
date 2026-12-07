@@ -22,7 +22,9 @@ class Student:
             conn.close()
             return records
 
-        conn.close()
+        if conn:
+            conn.close()
+            
         return list()
 
     def retrieve_student_info(self, school_year, sectionid):

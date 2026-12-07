@@ -23,7 +23,6 @@ ENV/
 .DS_Store
 Thumbs.db
 
-.env
 logs/
 **/logs/
 
