@@ -25,6 +25,10 @@
   <property name="windowTitle">
    <string>Home</string>
   </property>
+  <property name="windowIcon">
+   <iconset resource="../resources.qrc">
+    <normaloff>:/Images/Images/bagCirlce.png</normaloff>:/Images/Images/bagCirlce.png</iconset>
+  </property>
   <property name="styleSheet">
    <string notr="true">* {
 	font: 12pt &quot;Inter&quot;;
@@ -1302,8 +1306,8 @@ QScrollArea QWidget #qt_scrollarea_corner {
                          <rect>
                           <x>0</x>
                           <y>0</y>
-                          <width>1034</width>
-                          <height>523</height>
+                          <width>72</width>
+                          <height>18</height>
                          </rect>
                         </property>
                         <layout class="QVBoxLayout" name="verticalLayout_7"/>
@@ -1841,8 +1845,8 @@ QScrollArea QWidget #qt_scrollarea_corner {
                      <rect>
                       <x>0</x>
                       <y>0</y>
-                      <width>1038</width>
-                      <height>558</height>
+                      <width>100</width>
+                      <height>30</height>
                      </rect>
                     </property>
                     <layout class="QVBoxLayout" name="verticalLayout_4"/>
@@ -1963,8 +1967,8 @@ QScrollArea QWidget #qt_scrollarea_corner {
                   <rect>
                    <x>0</x>
                    <y>0</y>
-                   <width>325</width>
-                   <height>64</height>
+                   <width>333</width>
+                   <height>58</height>
                   </rect>
                  </property>
                  <layout class="QGridLayout" name="gridLayout_3">

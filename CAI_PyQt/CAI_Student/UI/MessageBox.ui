@@ -293,7 +293,8 @@
            <property name="styleSheet">
             <string notr="true">QPushButton {
 	border-image: url(:/Images/Images/button_wood_skyblue.png);
-	font: 13pt &quot;Kissy Hugs&quot;; 
+	font: 13pt &quot;Kissy Hugs&quot;;
+	color: #FFF;
 }
 
 QPushButton:hover {
@@ -325,7 +326,8 @@ QPushButton:hover {
            <property name="styleSheet">
             <string notr="true">QPushButton {
 	border-image: url(:/Images/Images/button_wood_skyblue.png);
-	font: 13pt &quot;Kissy Hugs&quot;; 
+	font: 13pt &quot;Kissy Hugs&quot;;
+	color: #FFF;
 }
 
 QPushButton:hover {
@@ -357,7 +359,8 @@ QPushButton:hover {
            <property name="styleSheet">
             <string notr="true">QPushButton {
 	border-image: url(:/Images/Images/button_wood.png);
-	font: 13pt &quot;Kissy Hugs&quot;; 
+	font: 13pt &quot;Kissy Hugs&quot;;
+	color: #FFF;
 }
 
 QPushButton:hover {

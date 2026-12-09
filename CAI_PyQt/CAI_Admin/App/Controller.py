@@ -514,6 +514,12 @@ class Controller:
 
         elif index == 4: # Sections
             self.display_section_info()
+            
+            sectionName = self.ui.comboBox_Section.currentText().strip()
+            self.ui.btnSectionDelete.setEnabled(True)
+            
+            if not sectionName:
+                self.ui.btnSectionDelete.setEnabled(False)
 
         elif index == 5: # Reports
             self.get_dynamic_grading_period_dates()
@@ -1440,7 +1446,12 @@ class Controller:
             CustomMessageBox.critical(self.home_win, "Error", message)
 
     def cb_gp_quiz_idv_selectionChanged(self):
-        selected_rows = self.ui.table_student_score_idv.selectionModel().selectedRows()
+        model = self.ui.table_student_score_idv.selectionModel()
+
+        if not model:
+            return
+        
+        selected_rows = model.selectedRows()
 
         if selected_rows:
             # Get index of the first selected row

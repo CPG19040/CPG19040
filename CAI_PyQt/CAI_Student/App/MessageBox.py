@@ -150,7 +150,8 @@ class Ui_MessageBox(object):
         self.btnOk.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         self.btnOk.setStyleSheet(u"QPushButton {\n"
 "	border-image: url(:/Images/Images/button_wood_skyblue.png);\n"
-"	font: 13pt \"Kissy Hugs\"; \n"
+"	font: 13pt \"Kissy Hugs\";\n"
+"	color: #FFF;\n"
 "}\n"
 "\n"
 "QPushButton:hover {\n"
@@ -166,7 +167,8 @@ class Ui_MessageBox(object):
         self.btnYes.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         self.btnYes.setStyleSheet(u"QPushButton {\n"
 "	border-image: url(:/Images/Images/button_wood_skyblue.png);\n"
-"	font: 13pt \"Kissy Hugs\"; \n"
+"	font: 13pt \"Kissy Hugs\";\n"
+"	color: #FFF;\n"
 "}\n"
 "\n"
 "QPushButton:hover {\n"
@@ -182,7 +184,8 @@ class Ui_MessageBox(object):
         self.btnNo.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         self.btnNo.setStyleSheet(u"QPushButton {\n"
 "	border-image: url(:/Images/Images/button_wood.png);\n"
-"	font: 13pt \"Kissy Hugs\"; \n"
+"	font: 13pt \"Kissy Hugs\";\n"
+"	color: #FFF;\n"
 "}\n"
 "\n"
 "QPushButton:hover {\n"

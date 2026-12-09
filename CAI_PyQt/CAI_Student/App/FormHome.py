@@ -32,6 +32,9 @@ class Ui_FormHome(object):
         sizePolicy.setHeightForWidth(FormHome.sizePolicy().hasHeightForWidth())
         FormHome.setSizePolicy(sizePolicy)
         FormHome.setMinimumSize(QSize(1360, 815))
+        icon = QIcon()
+        icon.addFile(u":/Images/Images/bagCirlce.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        FormHome.setWindowIcon(icon)
         FormHome.setStyleSheet(u"* {\n"
 "	font: 12pt \"Inter\";\n"
 "}\n"
@@ -693,7 +696,7 @@ class Ui_FormHome(object):
         self.scrollArea_id.setWidgetResizable(True)
         self.scrollAreaWidgetContents = QWidget()
         self.scrollAreaWidgetContents.setObjectName(u"scrollAreaWidgetContents")
-        self.scrollAreaWidgetContents.setGeometry(QRect(0, 0, 1034, 523))
+        self.scrollAreaWidgetContents.setGeometry(QRect(0, 0, 72, 18))
         self.verticalLayout_7 = QVBoxLayout(self.scrollAreaWidgetContents)
         self.verticalLayout_7.setObjectName(u"verticalLayout_7")
         self.scrollArea_id.setWidget(self.scrollAreaWidgetContents)
@@ -1082,7 +1085,7 @@ class Ui_FormHome(object):
         self.scrollArea_quiz_answer.setAlignment(Qt.AlignLeading|Qt.AlignLeft|Qt.AlignTop)
         self.scrollAreaWidgetContents_5 = QWidget()
         self.scrollAreaWidgetContents_5.setObjectName(u"scrollAreaWidgetContents_5")
-        self.scrollAreaWidgetContents_5.setGeometry(QRect(0, 0, 1038, 558))
+        self.scrollAreaWidgetContents_5.setGeometry(QRect(0, 0, 100, 30))
         self.verticalLayout_4 = QVBoxLayout(self.scrollAreaWidgetContents_5)
         self.verticalLayout_4.setObjectName(u"verticalLayout_4")
         self.scrollArea_quiz_answer.setWidget(self.scrollAreaWidgetContents_5)
@@ -1189,7 +1192,7 @@ class Ui_FormHome(object):
         self.scrollArea_scores.setWidgetResizable(True)
         self.layout_scores = QWidget()
         self.layout_scores.setObjectName(u"layout_scores")
-        self.layout_scores.setGeometry(QRect(0, 0, 325, 64))
+        self.layout_scores.setGeometry(QRect(0, 0, 333, 58))
         self.gridLayout_3 = QGridLayout(self.layout_scores)
         self.gridLayout_3.setSpacing(8)
         self.gridLayout_3.setObjectName(u"gridLayout_3")

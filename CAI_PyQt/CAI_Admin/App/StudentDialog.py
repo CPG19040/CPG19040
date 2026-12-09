@@ -66,11 +66,12 @@ class Student:
 
                 if not image.isNull():
                     pixmap = QPixmap.fromImage(image)
-                    pixmap = pixmap.scaled(
-                        size, size,
-                        Qt.AspectRatioMode.KeepAspectRatioByExpanding,
-                        Qt.TransformationMode.SmoothTransformation
-                    )
+                    
+        pixmap = pixmap.scaled(
+            size, size,
+            Qt.AspectRatioMode.KeepAspectRatioByExpanding,
+            Qt.TransformationMode.SmoothTransformation
+        )
 
         if isCircular:
             pixmap = self.util.makeCircularPixmap(pixmap, size)
