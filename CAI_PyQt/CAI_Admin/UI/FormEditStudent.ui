@@ -1318,9 +1318,6 @@
               <property name="styleSheet">
                <string notr="true"/>
               </property>
-              <property name="inputMask">
-               <string>0999 999 9999;*</string>
-              </property>
               <property name="clearButtonEnabled">
                <bool>false</bool>
               </property>

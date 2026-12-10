@@ -834,7 +834,6 @@ class Ui_EditStudentDialog(object):
         self.label_22.setText(QCoreApplication.translate("EditStudentDialog", u"Contact Person", None))
         self.widget_10.setProperty(u"class", QCoreApplication.translate("EditStudentDialog", u"input-field", None))
         self.label_23.setText(QCoreApplication.translate("EditStudentDialog", u"Contact Number", None))
-        self.txtContactNum.setInputMask(QCoreApplication.translate("EditStudentDialog", u"0999 999 9999;*", None))
         self.label_25.setText(QCoreApplication.translate("EditStudentDialog", u"Change Password", None))
         self.txtPassword.setPlaceholderText(QCoreApplication.translate("EditStudentDialog", u"Enter new password", None))
         self.btnCancel.setText(QCoreApplication.translate("EditStudentDialog", u"Cancel", None))

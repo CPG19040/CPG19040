@@ -272,6 +272,8 @@ class AddUserDialog(QDialog, Ui_AddNewUserDialog):
         self.profile_pic = None
         self.binaryImage = None
 
+        self.txtContactNum.textChanged.connect(lambda: self.util.format_as_you_type(self.txtContactNum))
+
         self.btnUploadPhoto.clicked.connect(self.update_photo)
         self.btnSave.clicked.connect(lambda: self.register_user(user))
         self.btnCancel.clicked.connect(self.reject)
@@ -502,6 +504,8 @@ class EditUserDialog(QDialog, Ui_EditUserDialog):
 
         if self.profile_pic:
             self.label_profile_pic.setPixmap(self.profile_pic)
+
+        self.txtContactNum.textChanged.connect(lambda: self.util.format_as_you_type(self.txtContactNum))
 
         self.btnUploadPhoto.clicked.connect(self.update_photo)
         self.btnUpdate.clicked.connect(self.update_user)

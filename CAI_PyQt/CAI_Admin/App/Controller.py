@@ -760,7 +760,7 @@ class Controller:
             self.ui.label_studentGender.setText(f"{gender}")
 
             self.ui.label_contact_person.setText(f"{contact_person}")
-            self.ui.label_contact_number.setText(f"{contact_num}")
+            self.ui.label_contact_number.setText(contact_num)
 
             self.app.utility.animate_slide(self.ui.sub_info_panel, show=False, direction="right")
 
@@ -800,7 +800,8 @@ class Controller:
         self.ui.label_studentGender.setText(f"{gender}")
 
         self.ui.label_contact_person.setText(f"{contact_person}")
-        self.ui.label_contact_number.setText(f"{contact_num}")
+        contact_num = self.app.utility.format_phone_number(str(contact_num))
+        self.ui.label_contact_number.setText(contact_num)
 
         self.app.utility.animate_slide(self.ui.sub_info_panel, show=True, direction="right")
 

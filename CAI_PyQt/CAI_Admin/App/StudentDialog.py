@@ -421,6 +421,7 @@ class AddNewStudentDialog(QDialog, Ui_AddNewStudentDialog):
         self.btnBrowseCSV.clicked.connect(self.browse_csv)
         self.btnRefreshSY.clicked.connect(self.displaySchoolYear)
         self.progressBar.setVisible(False)
+        self.txtContactNum.textChanged.connect(lambda: self.util.format_as_you_type(self.txtContactNum))
 
         sql = 'SELECT\n'
         sql += '    sectionid AS index\n'
@@ -886,6 +887,7 @@ class StudentEditorDialog(QDialog, Ui_EditStudentDialog):
         self.btnCancel.clicked.connect(self.reject)
         self.btnUploadPhoto.clicked.connect(self.update_photo)
         self.btnRefreshSY.clicked.connect(lambda: self.displaySchoolYear(studentid))
+        self.txtContactNum.textChanged.connect(lambda: self.util.format_as_you_type(self.txtContactNum))
 
         sql = 'SELECT\n'
         sql += '    sectionid AS index\n'

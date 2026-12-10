@@ -1,13 +1,14 @@
 import os, sys, subprocess, csv, base64
 from functools import partial
 from pathlib import Path
-from App.Logger import setup_logger
+from phonenumbers import AsYouTypeFormatter
 
-from PySide6.QtWidgets import QApplication, QFileDialog, QWidget, QMainWindow, QDialog, QComboBox
-from PySide6.QtGui import QPixmap, QPainter, QColor, QPen, QPainterPath, QFont
-from PySide6.QtCore import QBuffer, QIODevice, QSettings, Qt, Signal, QDate, QUrl, QRectF, QPoint, QPropertyAnimation, QEasingCurve, QFile
+from PySide6.QtWidgets import QApplication, QFileDialog, QWidget, QMainWindow, QDialog, QComboBox, QLineEdit
+from PySide6.QtGui import QPixmap, QPainter, QColor, QPen, QPainterPath, QFont, QRegularExpressionValidator
+from PySide6.QtCore import QBuffer, QIODevice, QSettings, Qt, Signal, QDate, QUrl, QRectF, QPoint, QPropertyAnimation, QEasingCurve, QFile, QRegularExpression
 from PySide6.QtWebEngineWidgets import QWebEngineView
 
+from App.Logger import setup_logger
 from App.MessageBox import Ui_MessageBox
 from App.CardRanking import Ui_CardRanking
 from App.CardStudent import Ui_CardStudent
@@ -414,6 +415,61 @@ class Utility:
             logger.error(f"Error exporting template: {e}", exc_info=True)
 
         return message
+
+    def format_phone_number(self, raw_text: str, region: str = "PH") -> str:
+        formatter = AsYouTypeFormatter(region)
+        formatted = ""
+        
+        # Strip non-digits (keeping a leading '+' if present)
+        cleaned = "".join(ch for i, ch in enumerate(raw_text) if ch.isdigit() or (ch == "+" and i == 0))
+        
+        for digit in cleaned:
+            formatted = formatter.input_digit(digit)
+            
+        return formatted
+
+    def format_as_you_type(self, line_edit: QLineEdit, region: str = "PH") -> None:
+        raw_text = line_edit.text()
+        cursor_pos = line_edit.cursorPosition()
+
+        # Count how many valid characters (digits or leading '+') are before the cursor
+        digits_before_cursor = sum(
+            1
+            for i, ch in enumerate(raw_text[:cursor_pos])
+            if ch.isdigit() or (ch == "+" and i == 0)
+        )
+
+        # Clean the input and run it through AsYouTypeFormatter
+        cleaned = "".join(
+            ch for i, ch in enumerate(raw_text) if ch.isdigit() or (ch == "+" and i == 0)
+        )
+
+        formatter = AsYouTypeFormatter(region)
+        formatted = ""
+        for ch in cleaned:
+            formatted = formatter.input_digit(ch)
+
+        # Avoid unnecessary updates if the text didn't change
+        if formatted == raw_text:
+            return
+
+        # Find the new cursor index corresponding to the same number of digits
+        new_cursor_pos = 0
+        counted = 0
+        for i, ch in enumerate(formatted):
+            if counted == digits_before_cursor:
+                break
+            if ch.isdigit() or (ch == "+" and i == 0):
+                counted += 1
+            new_cursor_pos = i + 1
+
+        # Block signals to prevent textChanged from firing recursively
+        line_edit.blockSignals(True)
+        line_edit.setText(formatted)
+        line_edit.setCursorPosition(new_cursor_pos)
+        line_edit.blockSignals(False)
+
+        line_edit.setMaxLength(16)
 
 
 
