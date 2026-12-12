@@ -17,16 +17,17 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QApplication, QComboBox, QDialog, QFrame,
     QHBoxLayout, QLabel, QLineEdit, QPushButton,
-    QSizePolicy, QSpacerItem, QVBoxLayout, QWidget)
+    QScrollArea, QSizePolicy, QSpacerItem, QVBoxLayout,
+    QWidget)
 import resources_rc
 
 class Ui_EditUserDialog(object):
     def setupUi(self, EditUserDialog):
         if not EditUserDialog.objectName():
             EditUserDialog.setObjectName(u"EditUserDialog")
-        EditUserDialog.resize(790, 624)
-        EditUserDialog.setMinimumSize(QSize(790, 624))
-        EditUserDialog.setMaximumSize(QSize(900, 624))
+        EditUserDialog.resize(790, 750)
+        EditUserDialog.setMinimumSize(QSize(790, 750))
+        EditUserDialog.setMaximumSize(QSize(900, 750))
         EditUserDialog.setStyleSheet(u"* {\n"
 "    color: black;\n"
 "    font: 10pt \"Inter\";\n"
@@ -345,7 +346,63 @@ class Ui_EditUserDialog(object):
         self.verticalLayout_5.setSpacing(6)
         self.verticalLayout_5.setObjectName(u"verticalLayout_5")
         self.verticalLayout_5.setContentsMargins(12, 9, 12, 9)
-        self.widget_1 = QWidget(self.widget_body)
+        self.scrollArea = QScrollArea(self.widget_body)
+        self.scrollArea.setObjectName(u"scrollArea")
+        self.scrollArea.setStyleSheet(u"#scrollAreaWidgetContents {\n"
+"	background: transparent;\n"
+"}\n"
+"\n"
+"QScrollArea { \n"
+"    border: none;\n"
+"    border-radius: 20px;\n"
+"    background: transparent;\n"
+"}\n"
+"\n"
+"QScrollBar:vertical {\n"
+"    width: 10px;\n"
+"    margin: 0px;\n"
+"    border: none;\n"
+"    border-radius: 5px;\n"
+"    background: #ffffff;\n"
+"}\n"
+"\n"
+"QScrollBar::handle:vertical {\n"
+"    min-height: 20px;\n"
+"    border-radius: 5px;\n"
+"    background: #7a7a7a;\n"
+"}\n"
+"\n"
+"QScrollBar::handle:vertical:hover {\n"
+"    background: #574939;\n"
+"}\n"
+"\n"
+"QScrollBar::add-line:vertical, \n"
+"QScrollBar::sub-line:vertical {\n"
+"    width: 0px;\n"
+"    height: 0px;\n"
+"    border: none;\n"
+"    background: none;\n"
+"}\n"
+"\n"
+"QScrollBar::add-page:vertical, \n"
+"QScrollBar::sub-page:vertical {\n"
+"    background: none;\n"
+"}\n"
+"\n"
+"QScrollArea QWidget #qt_scrollarea_corner {\n"
+"    background: transparent;\n"
+"    border: none;\n"
+"}\n"
+"")
+        self.scrollArea.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.scrollArea.setWidgetResizable(True)
+        self.scrollAreaWidgetContents = QWidget()
+        self.scrollAreaWidgetContents.setObjectName(u"scrollAreaWidgetContents")
+        self.scrollAreaWidgetContents.setGeometry(QRect(0, 0, 756, 696))
+        self.verticalLayout_7 = QVBoxLayout(self.scrollAreaWidgetContents)
+        self.verticalLayout_7.setObjectName(u"verticalLayout_7")
+        self.verticalLayout_7.setContentsMargins(0, 0, 0, 0)
+        self.widget_1 = QWidget(self.scrollAreaWidgetContents)
         self.widget_1.setObjectName(u"widget_1")
         self.widget_1.setStyleSheet(u"")
         self.horizontalLayout = QHBoxLayout(self.widget_1)
@@ -389,7 +446,7 @@ class Ui_EditUserDialog(object):
         self.VLayout_Info = QVBoxLayout(self.grp_info)
         self.VLayout_Info.setSpacing(6)
         self.VLayout_Info.setObjectName(u"VLayout_Info")
-        self.VLayout_Info.setContentsMargins(0, 0, 0, 0)
+        self.VLayout_Info.setContentsMargins(0, 0, 0, 15)
         self.widget_2 = QWidget(self.grp_info)
         self.widget_2.setObjectName(u"widget_2")
         self.horizontalLayout_3 = QHBoxLayout(self.widget_2)
@@ -520,16 +577,16 @@ class Ui_EditUserDialog(object):
         self.horizontalLayout.addWidget(self.grp_info)
 
 
-        self.verticalLayout_5.addWidget(self.widget_1)
+        self.verticalLayout_7.addWidget(self.widget_1)
 
-        self.line_1 = QFrame(self.widget_body)
+        self.line_1 = QFrame(self.scrollAreaWidgetContents)
         self.line_1.setObjectName(u"line_1")
         self.line_1.setFrameShape(QFrame.Shape.HLine)
         self.line_1.setFrameShadow(QFrame.Shadow.Sunken)
 
-        self.verticalLayout_5.addWidget(self.line_1)
+        self.verticalLayout_7.addWidget(self.line_1)
 
-        self.widget_form_3 = QWidget(self.widget_body)
+        self.widget_form_3 = QWidget(self.scrollAreaWidgetContents)
         self.widget_form_3.setObjectName(u"widget_form_3")
         self.widget_form_3.setEnabled(True)
         self.widget_form_3.setStyleSheet(u"")
@@ -576,16 +633,16 @@ class Ui_EditUserDialog(object):
         self.verticalLayout_3.addWidget(self.widget_8)
 
 
-        self.verticalLayout_5.addWidget(self.widget_form_3)
+        self.verticalLayout_7.addWidget(self.widget_form_3)
 
-        self.line_2 = QFrame(self.widget_body)
+        self.line_2 = QFrame(self.scrollAreaWidgetContents)
         self.line_2.setObjectName(u"line_2")
         self.line_2.setFrameShape(QFrame.Shape.HLine)
         self.line_2.setFrameShadow(QFrame.Shadow.Sunken)
 
-        self.verticalLayout_5.addWidget(self.line_2)
+        self.verticalLayout_7.addWidget(self.line_2)
 
-        self.widget_form_2 = QWidget(self.widget_body)
+        self.widget_form_2 = QWidget(self.scrollAreaWidgetContents)
         self.widget_form_2.setObjectName(u"widget_form_2")
         self.widget_form_2.setEnabled(True)
         self.widget_form_2.setStyleSheet(u"")
@@ -651,11 +708,132 @@ class Ui_EditUserDialog(object):
         self.verticalLayout_4.addWidget(self.widget_11)
 
 
-        self.verticalLayout_5.addWidget(self.widget_form_2)
+        self.verticalLayout_7.addWidget(self.widget_form_2)
 
-        self.verticalSpacer = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
+        self.widget_form_4 = QWidget(self.scrollAreaWidgetContents)
+        self.widget_form_4.setObjectName(u"widget_form_4")
+        self.widget_form_4.setEnabled(True)
+        self.widget_form_4.setStyleSheet(u"")
+        self.verticalLayout_6 = QVBoxLayout(self.widget_form_4)
+        self.verticalLayout_6.setObjectName(u"verticalLayout_6")
+        self.verticalLayout_6.setContentsMargins(12, 12, 12, 12)
+        self.label_26 = QLabel(self.widget_form_4)
+        self.label_26.setObjectName(u"label_26")
+        self.label_26.setFont(font1)
+        self.label_26.setStyleSheet(u"font: 11pt \"Inter SemiBold\";")
+        self.label_26.setAlignment(Qt.AlignLeading|Qt.AlignLeft|Qt.AlignVCenter)
 
-        self.verticalLayout_5.addItem(self.verticalSpacer)
+        self.verticalLayout_6.addWidget(self.label_26)
+
+        self.widget_12 = QWidget(self.widget_form_4)
+        self.widget_12.setObjectName(u"widget_12")
+        self.horizontalLayout_15 = QHBoxLayout(self.widget_12)
+        self.horizontalLayout_15.setSpacing(0)
+        self.horizontalLayout_15.setObjectName(u"horizontalLayout_15")
+        self.horizontalLayout_15.setContentsMargins(0, 0, 0, 0)
+        self.label_14 = QLabel(self.widget_12)
+        self.label_14.setObjectName(u"label_14")
+        self.label_14.setMinimumSize(QSize(136, 36))
+        self.label_14.setMaximumSize(QSize(136, 36))
+        self.label_14.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_15.addWidget(self.label_14)
+
+        self.comboBox_Region = QComboBox(self.widget_12)
+        self.comboBox_Region.setObjectName(u"comboBox_Region")
+        self.comboBox_Region.setMinimumSize(QSize(0, 36))
+        self.comboBox_Region.setMaximumSize(QSize(16777215, 36))
+        self.comboBox_Region.setStyleSheet(u"")
+        self.comboBox_Region.setEditable(False)
+
+        self.horizontalLayout_15.addWidget(self.comboBox_Region)
+
+
+        self.verticalLayout_6.addWidget(self.widget_12)
+
+        self.widget_13 = QWidget(self.widget_form_4)
+        self.widget_13.setObjectName(u"widget_13")
+        self.horizontalLayout_16 = QHBoxLayout(self.widget_13)
+        self.horizontalLayout_16.setSpacing(0)
+        self.horizontalLayout_16.setObjectName(u"horizontalLayout_16")
+        self.horizontalLayout_16.setContentsMargins(0, 0, 0, 0)
+        self.label_15 = QLabel(self.widget_13)
+        self.label_15.setObjectName(u"label_15")
+        self.label_15.setMinimumSize(QSize(136, 36))
+        self.label_15.setMaximumSize(QSize(136, 36))
+        self.label_15.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_16.addWidget(self.label_15)
+
+        self.comboBox_Province = QComboBox(self.widget_13)
+        self.comboBox_Province.setObjectName(u"comboBox_Province")
+        self.comboBox_Province.setMinimumSize(QSize(0, 36))
+        self.comboBox_Province.setMaximumSize(QSize(16777215, 36))
+        self.comboBox_Province.setStyleSheet(u"")
+        self.comboBox_Province.setEditable(False)
+
+        self.horizontalLayout_16.addWidget(self.comboBox_Province)
+
+
+        self.verticalLayout_6.addWidget(self.widget_13)
+
+        self.widget_14 = QWidget(self.widget_form_4)
+        self.widget_14.setObjectName(u"widget_14")
+        self.horizontalLayout_17 = QHBoxLayout(self.widget_14)
+        self.horizontalLayout_17.setSpacing(0)
+        self.horizontalLayout_17.setObjectName(u"horizontalLayout_17")
+        self.horizontalLayout_17.setContentsMargins(0, 0, 0, 0)
+        self.label_16 = QLabel(self.widget_14)
+        self.label_16.setObjectName(u"label_16")
+        self.label_16.setMinimumSize(QSize(136, 36))
+        self.label_16.setMaximumSize(QSize(136, 36))
+        self.label_16.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_17.addWidget(self.label_16)
+
+        self.comboBox_City = QComboBox(self.widget_14)
+        self.comboBox_City.setObjectName(u"comboBox_City")
+        self.comboBox_City.setMinimumSize(QSize(0, 36))
+        self.comboBox_City.setMaximumSize(QSize(16777215, 36))
+        self.comboBox_City.setStyleSheet(u"")
+        self.comboBox_City.setEditable(False)
+
+        self.horizontalLayout_17.addWidget(self.comboBox_City)
+
+
+        self.verticalLayout_6.addWidget(self.widget_14)
+
+        self.widget_10 = QWidget(self.widget_form_4)
+        self.widget_10.setObjectName(u"widget_10")
+        self.horizontalLayout_14 = QHBoxLayout(self.widget_10)
+        self.horizontalLayout_14.setSpacing(0)
+        self.horizontalLayout_14.setObjectName(u"horizontalLayout_14")
+        self.horizontalLayout_14.setContentsMargins(0, 0, 0, 0)
+        self.label_27 = QLabel(self.widget_10)
+        self.label_27.setObjectName(u"label_27")
+        self.label_27.setMinimumSize(QSize(136, 36))
+        self.label_27.setMaximumSize(QSize(136, 36))
+        self.label_27.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_14.addWidget(self.label_27)
+
+        self.txtStreet = QLineEdit(self.widget_10)
+        self.txtStreet.setObjectName(u"txtStreet")
+        self.txtStreet.setMinimumSize(QSize(0, 36))
+        self.txtStreet.setMaximumSize(QSize(16777215, 36))
+        self.txtStreet.setStyleSheet(u"")
+
+        self.horizontalLayout_14.addWidget(self.txtStreet)
+
+
+        self.verticalLayout_6.addWidget(self.widget_10)
+
+
+        self.verticalLayout_7.addWidget(self.widget_form_4)
+
+        self.scrollArea.setWidget(self.scrollAreaWidgetContents)
+
+        self.verticalLayout_5.addWidget(self.scrollArea)
 
         self.horizontalLayout_2 = QHBoxLayout()
         self.horizontalLayout_2.setObjectName(u"horizontalLayout_2")
@@ -724,6 +902,17 @@ class Ui_EditUserDialog(object):
         self.label_22.setText(QCoreApplication.translate("EditUserDialog", u"Contact Person", None))
         self.widget_11.setProperty(u"class", QCoreApplication.translate("EditUserDialog", u"input-field", None))
         self.label_23.setText(QCoreApplication.translate("EditUserDialog", u"Contact Number", None))
+        self.widget_form_4.setProperty(u"class", QCoreApplication.translate("EditUserDialog", u"section-widget", None))
+        self.label_26.setText(QCoreApplication.translate("EditUserDialog", u"Address", None))
+        self.widget_12.setProperty(u"class", QCoreApplication.translate("EditUserDialog", u"input-field", None))
+        self.label_14.setText(QCoreApplication.translate("EditUserDialog", u"Region", None))
+        self.widget_13.setProperty(u"class", QCoreApplication.translate("EditUserDialog", u"input-field", None))
+        self.label_15.setText(QCoreApplication.translate("EditUserDialog", u"Province", None))
+        self.widget_14.setProperty(u"class", QCoreApplication.translate("EditUserDialog", u"input-field", None))
+        self.label_16.setText(QCoreApplication.translate("EditUserDialog", u"City / Municipality", None))
+        self.widget_10.setProperty(u"class", QCoreApplication.translate("EditUserDialog", u"input-field", None))
+        self.label_27.setText(QCoreApplication.translate("EditUserDialog", u"Street Details", None))
+        self.txtStreet.setPlaceholderText(QCoreApplication.translate("EditUserDialog", u"House/Unit No., Block/Lot, Street, Subdivision", None))
         self.btnCancel.setText(QCoreApplication.translate("EditUserDialog", u"Cancel", None))
         self.btnCancel.setProperty(u"class", QCoreApplication.translate("EditUserDialog", u"button-normal", None))
         self.btnUpdate.setText(QCoreApplication.translate("EditUserDialog", u"Update", None))

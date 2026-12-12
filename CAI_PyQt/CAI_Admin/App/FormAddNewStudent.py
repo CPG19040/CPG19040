@@ -17,8 +17,8 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QApplication, QComboBox, QDialog, QFrame,
     QHBoxLayout, QLabel, QLineEdit, QProgressBar,
-    QPushButton, QRadioButton, QSizePolicy, QSpacerItem,
-    QSpinBox, QVBoxLayout, QWidget)
+    QPushButton, QRadioButton, QScrollArea, QSizePolicy,
+    QSpacerItem, QSpinBox, QVBoxLayout, QWidget)
 import resources_rc
 
 class Ui_AddNewStudentDialog(object):
@@ -26,9 +26,9 @@ class Ui_AddNewStudentDialog(object):
         if not AddNewStudentDialog.objectName():
             AddNewStudentDialog.setObjectName(u"AddNewStudentDialog")
         AddNewStudentDialog.setEnabled(True)
-        AddNewStudentDialog.resize(870, 711)
-        AddNewStudentDialog.setMinimumSize(QSize(870, 711))
-        AddNewStudentDialog.setMaximumSize(QSize(870, 711))
+        AddNewStudentDialog.resize(870, 750)
+        AddNewStudentDialog.setMinimumSize(QSize(870, 750))
+        AddNewStudentDialog.setMaximumSize(QSize(870, 750))
         AddNewStudentDialog.setStyleSheet(u"* {\n"
 "    color: #000000;\n"
 "    font: 10pt \"Inter\";\n"
@@ -459,7 +459,63 @@ class Ui_AddNewStudentDialog(object):
         self.verticalLayout = QVBoxLayout(self.widget_body)
         self.verticalLayout.setObjectName(u"verticalLayout")
         self.verticalLayout.setContentsMargins(12, -1, 12, -1)
-        self.widget = QWidget(self.widget_body)
+        self.scrollArea = QScrollArea(self.widget_body)
+        self.scrollArea.setObjectName(u"scrollArea")
+        self.scrollArea.setStyleSheet(u"#scrollAreaWidgetContents {\n"
+"	background: transparent;\n"
+"}\n"
+"\n"
+"QScrollArea { \n"
+"    border: none;\n"
+"    border-radius: 20px;\n"
+"    background: transparent;\n"
+"}\n"
+"\n"
+"QScrollBar:vertical {\n"
+"    width: 10px;\n"
+"    margin: 0px;\n"
+"    border: none;\n"
+"    border-radius: 5px;\n"
+"    background: #ffffff;\n"
+"}\n"
+"\n"
+"QScrollBar::handle:vertical {\n"
+"    min-height: 20px;\n"
+"    border-radius: 5px;\n"
+"    background: #7a7a7a;\n"
+"}\n"
+"\n"
+"QScrollBar::handle:vertical:hover {\n"
+"    background: #574939;\n"
+"}\n"
+"\n"
+"QScrollBar::add-line:vertical, \n"
+"QScrollBar::sub-line:vertical {\n"
+"    width: 0px;\n"
+"    height: 0px;\n"
+"    border: none;\n"
+"    background: none;\n"
+"}\n"
+"\n"
+"QScrollBar::add-page:vertical, \n"
+"QScrollBar::sub-page:vertical {\n"
+"    background: none;\n"
+"}\n"
+"\n"
+"QScrollArea QWidget #qt_scrollarea_corner {\n"
+"    background: transparent;\n"
+"    border: none;\n"
+"}\n"
+"")
+        self.scrollArea.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.scrollArea.setWidgetResizable(True)
+        self.scrollAreaWidgetContents = QWidget()
+        self.scrollAreaWidgetContents.setObjectName(u"scrollAreaWidgetContents")
+        self.scrollAreaWidgetContents.setGeometry(QRect(0, -9, 836, 815))
+        self.verticalLayout_6 = QVBoxLayout(self.scrollAreaWidgetContents)
+        self.verticalLayout_6.setObjectName(u"verticalLayout_6")
+        self.verticalLayout_6.setContentsMargins(0, 0, 0, 0)
+        self.widget = QWidget(self.scrollAreaWidgetContents)
         self.widget.setObjectName(u"widget")
         self.horizontalLayout_4 = QHBoxLayout(self.widget)
         self.horizontalLayout_4.setObjectName(u"horizontalLayout_4")
@@ -512,17 +568,17 @@ class Ui_AddNewStudentDialog(object):
         self.horizontalLayout_4.addItem(self.horizontalSpacer)
 
 
-        self.verticalLayout.addWidget(self.widget)
+        self.verticalLayout_6.addWidget(self.widget)
 
-        self.line_1 = QFrame(self.widget_body)
+        self.line_1 = QFrame(self.scrollAreaWidgetContents)
         self.line_1.setObjectName(u"line_1")
         self.line_1.setStyleSheet(u"")
         self.line_1.setFrameShape(QFrame.Shape.HLine)
         self.line_1.setFrameShadow(QFrame.Shadow.Sunken)
 
-        self.verticalLayout.addWidget(self.line_1)
+        self.verticalLayout_6.addWidget(self.line_1)
 
-        self.widget_stud_info = QWidget(self.widget_body)
+        self.widget_stud_info = QWidget(self.scrollAreaWidgetContents)
         self.widget_stud_info.setObjectName(u"widget_stud_info")
         self.widget_stud_info.setEnabled(True)
         self.widget_stud_info.setStyleSheet(u"")
@@ -574,7 +630,8 @@ class Ui_AddNewStudentDialog(object):
         self.verticalLayout_2.setContentsMargins(0, 0, 0, 0)
         self.widget_2 = QWidget(self.widget_form)
         self.widget_2.setObjectName(u"widget_2")
-        self.widget_2.setMinimumSize(QSize(100, 30))
+        self.widget_2.setMinimumSize(QSize(100, 36))
+        self.widget_2.setMaximumSize(QSize(16777215, 36))
         self.horizontalLayout_5 = QHBoxLayout(self.widget_2)
         self.horizontalLayout_5.setSpacing(0)
         self.horizontalLayout_5.setObjectName(u"horizontalLayout_5")
@@ -600,6 +657,8 @@ class Ui_AddNewStudentDialog(object):
 
         self.widget_4 = QWidget(self.widget_form)
         self.widget_4.setObjectName(u"widget_4")
+        self.widget_4.setMinimumSize(QSize(0, 36))
+        self.widget_4.setMaximumSize(QSize(16777215, 36))
         self.horizontalLayout_6 = QHBoxLayout(self.widget_4)
         self.horizontalLayout_6.setSpacing(0)
         self.horizontalLayout_6.setObjectName(u"horizontalLayout_6")
@@ -732,17 +791,17 @@ class Ui_AddNewStudentDialog(object):
         self.horizontalLayout.addWidget(self.widget_form)
 
 
-        self.verticalLayout.addWidget(self.widget_stud_info)
+        self.verticalLayout_6.addWidget(self.widget_stud_info)
 
-        self.line_2 = QFrame(self.widget_body)
+        self.line_2 = QFrame(self.scrollAreaWidgetContents)
         self.line_2.setObjectName(u"line_2")
         self.line_2.setStyleSheet(u"")
         self.line_2.setFrameShape(QFrame.Shape.HLine)
         self.line_2.setFrameShadow(QFrame.Shadow.Sunken)
 
-        self.verticalLayout.addWidget(self.line_2)
+        self.verticalLayout_6.addWidget(self.line_2)
 
-        self.widget_form_emergency = QWidget(self.widget_body)
+        self.widget_form_emergency = QWidget(self.scrollAreaWidgetContents)
         self.widget_form_emergency.setObjectName(u"widget_form_emergency")
         self.widget_form_emergency.setEnabled(True)
         self.widget_form_emergency.setStyleSheet(u"")
@@ -811,24 +870,178 @@ class Ui_AddNewStudentDialog(object):
         self.verticalLayout_3.addWidget(self.widget_11)
 
 
-        self.verticalLayout.addWidget(self.widget_form_emergency)
+        self.verticalLayout_6.addWidget(self.widget_form_emergency)
 
-        self.line_3 = QFrame(self.widget_body)
+        self.widget_form_emergency_2 = QWidget(self.scrollAreaWidgetContents)
+        self.widget_form_emergency_2.setObjectName(u"widget_form_emergency_2")
+        self.widget_form_emergency_2.setEnabled(True)
+        self.widget_form_emergency_2.setStyleSheet(u"")
+        self.verticalLayout_7 = QVBoxLayout(self.widget_form_emergency_2)
+        self.verticalLayout_7.setObjectName(u"verticalLayout_7")
+        self.label_25 = QLabel(self.widget_form_emergency_2)
+        self.label_25.setObjectName(u"label_25")
+        self.label_25.setFont(font1)
+        self.label_25.setStyleSheet(u"font: 11pt \"Inter SemiBold\";")
+
+        self.verticalLayout_7.addWidget(self.label_25)
+
+        self.widget_13 = QWidget(self.widget_form_emergency_2)
+        self.widget_13.setObjectName(u"widget_13")
+        self.horizontalLayout_18 = QHBoxLayout(self.widget_13)
+        self.horizontalLayout_18.setSpacing(0)
+        self.horizontalLayout_18.setObjectName(u"horizontalLayout_18")
+        self.horizontalLayout_18.setContentsMargins(0, 0, 0, 0)
+        self.label_26 = QLabel(self.widget_13)
+        self.label_26.setObjectName(u"label_26")
+        self.label_26.setMinimumSize(QSize(136, 36))
+        self.label_26.setMaximumSize(QSize(136, 36))
+        self.label_26.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_18.addWidget(self.label_26)
+
+        self.comboBox_Region = QComboBox(self.widget_13)
+        self.comboBox_Region.setObjectName(u"comboBox_Region")
+        self.comboBox_Region.setMinimumSize(QSize(0, 36))
+        self.comboBox_Region.setMaximumSize(QSize(16777215, 36))
+        self.comboBox_Region.setStyleSheet(u"")
+        self.comboBox_Region.setEditable(False)
+
+        self.horizontalLayout_18.addWidget(self.comboBox_Region)
+
+
+        self.verticalLayout_7.addWidget(self.widget_13)
+
+        self.widget_18 = QWidget(self.widget_form_emergency_2)
+        self.widget_18.setObjectName(u"widget_18")
+        self.horizontalLayout_23 = QHBoxLayout(self.widget_18)
+        self.horizontalLayout_23.setSpacing(0)
+        self.horizontalLayout_23.setObjectName(u"horizontalLayout_23")
+        self.horizontalLayout_23.setContentsMargins(0, 0, 0, 0)
+        self.label_30 = QLabel(self.widget_18)
+        self.label_30.setObjectName(u"label_30")
+        self.label_30.setMinimumSize(QSize(136, 36))
+        self.label_30.setMaximumSize(QSize(136, 36))
+        self.label_30.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_23.addWidget(self.label_30)
+
+        self.comboBox_Province = QComboBox(self.widget_18)
+        self.comboBox_Province.setObjectName(u"comboBox_Province")
+        self.comboBox_Province.setMinimumSize(QSize(0, 36))
+        self.comboBox_Province.setMaximumSize(QSize(16777215, 36))
+        self.comboBox_Province.setStyleSheet(u"")
+        self.comboBox_Province.setEditable(False)
+
+        self.horizontalLayout_23.addWidget(self.comboBox_Province)
+
+
+        self.verticalLayout_7.addWidget(self.widget_18)
+
+        self.widget_17 = QWidget(self.widget_form_emergency_2)
+        self.widget_17.setObjectName(u"widget_17")
+        self.horizontalLayout_22 = QHBoxLayout(self.widget_17)
+        self.horizontalLayout_22.setSpacing(0)
+        self.horizontalLayout_22.setObjectName(u"horizontalLayout_22")
+        self.horizontalLayout_22.setContentsMargins(0, 0, 0, 0)
+        self.label_29 = QLabel(self.widget_17)
+        self.label_29.setObjectName(u"label_29")
+        self.label_29.setMinimumSize(QSize(136, 36))
+        self.label_29.setMaximumSize(QSize(136, 36))
+        self.label_29.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_22.addWidget(self.label_29)
+
+        self.comboBox_City = QComboBox(self.widget_17)
+        self.comboBox_City.setObjectName(u"comboBox_City")
+        self.comboBox_City.setMinimumSize(QSize(0, 36))
+        self.comboBox_City.setMaximumSize(QSize(16777215, 36))
+        self.comboBox_City.setStyleSheet(u"")
+        self.comboBox_City.setEditable(False)
+
+        self.horizontalLayout_22.addWidget(self.comboBox_City)
+
+
+        self.verticalLayout_7.addWidget(self.widget_17)
+
+        self.widget_15 = QWidget(self.widget_form_emergency_2)
+        self.widget_15.setObjectName(u"widget_15")
+        self.horizontalLayout_20 = QHBoxLayout(self.widget_15)
+        self.horizontalLayout_20.setSpacing(0)
+        self.horizontalLayout_20.setObjectName(u"horizontalLayout_20")
+        self.horizontalLayout_20.setContentsMargins(0, 0, 0, 0)
+        self.label_27 = QLabel(self.widget_15)
+        self.label_27.setObjectName(u"label_27")
+        self.label_27.setMinimumSize(QSize(136, 36))
+        self.label_27.setMaximumSize(QSize(136, 36))
+        self.label_27.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_20.addWidget(self.label_27)
+
+        self.comboBox_Barangay = QComboBox(self.widget_15)
+        self.comboBox_Barangay.setObjectName(u"comboBox_Barangay")
+        self.comboBox_Barangay.setMinimumSize(QSize(0, 36))
+        self.comboBox_Barangay.setMaximumSize(QSize(16777215, 36))
+        self.comboBox_Barangay.setStyleSheet(u"")
+        self.comboBox_Barangay.setEditable(False)
+
+        self.horizontalLayout_20.addWidget(self.comboBox_Barangay)
+
+
+        self.verticalLayout_7.addWidget(self.widget_15)
+
+        self.widget_16 = QWidget(self.widget_form_emergency_2)
+        self.widget_16.setObjectName(u"widget_16")
+        self.horizontalLayout_21 = QHBoxLayout(self.widget_16)
+        self.horizontalLayout_21.setSpacing(0)
+        self.horizontalLayout_21.setObjectName(u"horizontalLayout_21")
+        self.horizontalLayout_21.setContentsMargins(0, 0, 0, 0)
+        self.label_28 = QLabel(self.widget_16)
+        self.label_28.setObjectName(u"label_28")
+        self.label_28.setMinimumSize(QSize(136, 36))
+        self.label_28.setMaximumSize(QSize(136, 36))
+        self.label_28.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_21.addWidget(self.label_28)
+
+        self.txtStreet = QLineEdit(self.widget_16)
+        self.txtStreet.setObjectName(u"txtStreet")
+        self.txtStreet.setMinimumSize(QSize(0, 36))
+        self.txtStreet.setMaximumSize(QSize(16777215, 36))
+        self.txtStreet.setStyleSheet(u"")
+
+        self.horizontalLayout_21.addWidget(self.txtStreet)
+
+
+        self.verticalLayout_7.addWidget(self.widget_16)
+
+        self.widget_14 = QWidget(self.widget_form_emergency_2)
+        self.widget_14.setObjectName(u"widget_14")
+        self.horizontalLayout_19 = QHBoxLayout(self.widget_14)
+        self.horizontalLayout_19.setSpacing(0)
+        self.horizontalLayout_19.setObjectName(u"horizontalLayout_19")
+        self.horizontalLayout_19.setContentsMargins(0, 0, 0, 0)
+
+        self.verticalLayout_7.addWidget(self.widget_14)
+
+
+        self.verticalLayout_6.addWidget(self.widget_form_emergency_2)
+
+        self.line_3 = QFrame(self.scrollAreaWidgetContents)
         self.line_3.setObjectName(u"line_3")
         self.line_3.setStyleSheet(u"")
         self.line_3.setFrameShape(QFrame.Shape.HLine)
         self.line_3.setFrameShadow(QFrame.Shadow.Sunken)
 
-        self.verticalLayout.addWidget(self.line_3)
+        self.verticalLayout_6.addWidget(self.line_3)
 
-        self.rb_importCSV = QRadioButton(self.widget_body)
+        self.rb_importCSV = QRadioButton(self.scrollAreaWidgetContents)
         self.rb_importCSV.setObjectName(u"rb_importCSV")
         self.rb_importCSV.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         self.rb_importCSV.setStyleSheet(u"")
 
-        self.verticalLayout.addWidget(self.rb_importCSV)
+        self.verticalLayout_6.addWidget(self.rb_importCSV)
 
-        self.widget_CSV = QWidget(self.widget_body)
+        self.widget_CSV = QWidget(self.scrollAreaWidgetContents)
         self.widget_CSV.setObjectName(u"widget_CSV")
         self.widget_CSV.setEnabled(False)
         self.widget_CSV.setStyleSheet(u"")
@@ -889,11 +1102,11 @@ class Ui_AddNewStudentDialog(object):
         self.horizontalLayout_3.addWidget(self.widget_9)
 
 
-        self.verticalLayout.addWidget(self.widget_CSV)
+        self.verticalLayout_6.addWidget(self.widget_CSV)
 
-        self.verticalSpacer_3 = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
+        self.scrollArea.setWidget(self.scrollAreaWidgetContents)
 
-        self.verticalLayout.addItem(self.verticalSpacer_3)
+        self.verticalLayout.addWidget(self.scrollArea)
 
         self.horizontalLayout_2 = QHBoxLayout()
         self.horizontalLayout_2.setObjectName(u"horizontalLayout_2")
@@ -979,6 +1192,19 @@ class Ui_AddNewStudentDialog(object):
         self.label_22.setText(QCoreApplication.translate("AddNewStudentDialog", u"Contact Person", None))
         self.widget_11.setProperty(u"class", QCoreApplication.translate("AddNewStudentDialog", u"input-field", None))
         self.label_23.setText(QCoreApplication.translate("AddNewStudentDialog", u"Contact Number", None))
+        self.label_25.setText(QCoreApplication.translate("AddNewStudentDialog", u"Address", None))
+        self.widget_13.setProperty(u"class", QCoreApplication.translate("AddNewStudentDialog", u"input-field", None))
+        self.label_26.setText(QCoreApplication.translate("AddNewStudentDialog", u"Region", None))
+        self.widget_18.setProperty(u"class", QCoreApplication.translate("AddNewStudentDialog", u"input-field", None))
+        self.label_30.setText(QCoreApplication.translate("AddNewStudentDialog", u"Province", None))
+        self.widget_17.setProperty(u"class", QCoreApplication.translate("AddNewStudentDialog", u"input-field", None))
+        self.label_29.setText(QCoreApplication.translate("AddNewStudentDialog", u"City / Municipality", None))
+        self.widget_15.setProperty(u"class", QCoreApplication.translate("AddNewStudentDialog", u"input-field", None))
+        self.label_27.setText(QCoreApplication.translate("AddNewStudentDialog", u"Barangay", None))
+        self.widget_16.setProperty(u"class", QCoreApplication.translate("AddNewStudentDialog", u"input-field", None))
+        self.label_28.setText(QCoreApplication.translate("AddNewStudentDialog", u"Street Details", None))
+        self.txtStreet.setPlaceholderText(QCoreApplication.translate("AddNewStudentDialog", u"House/Unit No., Block/Lot, Street, Subdivision", None))
+        self.widget_14.setProperty(u"class", QCoreApplication.translate("AddNewStudentDialog", u"input-field", None))
         self.rb_importCSV.setText(QCoreApplication.translate("AddNewStudentDialog", u"Import from CSV", None))
         self.widget_12.setProperty(u"class", QCoreApplication.translate("AddNewStudentDialog", u"input-field", None))
         self.label_14.setText(QCoreApplication.translate("AddNewStudentDialog", u"Section", None))

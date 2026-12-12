@@ -24,9 +24,9 @@ class Ui_AddNewUserDialog(object):
     def setupUi(self, AddNewUserDialog):
         if not AddNewUserDialog.objectName():
             AddNewUserDialog.setObjectName(u"AddNewUserDialog")
-        AddNewUserDialog.resize(800, 550)
-        AddNewUserDialog.setMinimumSize(QSize(800, 550))
-        AddNewUserDialog.setMaximumSize(QSize(1000, 550))
+        AddNewUserDialog.resize(800, 750)
+        AddNewUserDialog.setMinimumSize(QSize(800, 750))
+        AddNewUserDialog.setMaximumSize(QSize(1000, 750))
         AddNewUserDialog.setStyleSheet(u"* {\n"
 "    color: black;\n"
 "    font: 10pt \"Inter\";\n"
@@ -632,9 +632,152 @@ class Ui_AddNewUserDialog(object):
 
         self.verticalLayout.addWidget(self.widget_emergency_contact)
 
-        self.verticalSpacer = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
+        self.widget_emergency_contact_2 = QWidget(self.widget_body)
+        self.widget_emergency_contact_2.setObjectName(u"widget_emergency_contact_2")
+        self.widget_emergency_contact_2.setEnabled(True)
+        self.widget_emergency_contact_2.setStyleSheet(u"")
+        self.verticalLayout_6 = QVBoxLayout(self.widget_emergency_contact_2)
+        self.verticalLayout_6.setObjectName(u"verticalLayout_6")
+        self.verticalLayout_6.setContentsMargins(12, -1, 12, -1)
+        self.label_26 = QLabel(self.widget_emergency_contact_2)
+        self.label_26.setObjectName(u"label_26")
+        self.label_26.setFont(font1)
+        self.label_26.setStyleSheet(u"font: 11pt \"Inter SemiBold\";")
+        self.label_26.setAlignment(Qt.AlignLeading|Qt.AlignLeft|Qt.AlignVCenter)
 
-        self.verticalLayout.addItem(self.verticalSpacer)
+        self.verticalLayout_6.addWidget(self.label_26)
+
+        self.widget_10 = QWidget(self.widget_emergency_contact_2)
+        self.widget_10.setObjectName(u"widget_10")
+        self.widget_10.setMinimumSize(QSize(33, 30))
+        self.horizontalLayout_14 = QHBoxLayout(self.widget_10)
+        self.horizontalLayout_14.setSpacing(0)
+        self.horizontalLayout_14.setObjectName(u"horizontalLayout_14")
+        self.horizontalLayout_14.setContentsMargins(0, 0, 0, 0)
+        self.label_27 = QLabel(self.widget_10)
+        self.label_27.setObjectName(u"label_27")
+        self.label_27.setMinimumSize(QSize(136, 36))
+        self.label_27.setMaximumSize(QSize(136, 36))
+
+        self.horizontalLayout_14.addWidget(self.label_27)
+
+        self.comboBox_Region = QComboBox(self.widget_10)
+        self.comboBox_Region.setObjectName(u"comboBox_Region")
+        self.comboBox_Region.setMinimumSize(QSize(0, 36))
+        self.comboBox_Region.setMaximumSize(QSize(16777215, 36))
+        self.comboBox_Region.setStyleSheet(u"")
+        self.comboBox_Region.setEditable(False)
+
+        self.horizontalLayout_14.addWidget(self.comboBox_Region)
+
+
+        self.verticalLayout_6.addWidget(self.widget_10)
+
+        self.widget_11 = QWidget(self.widget_emergency_contact_2)
+        self.widget_11.setObjectName(u"widget_11")
+        self.widget_11.setMinimumSize(QSize(100, 0))
+        self.horizontalLayout_15 = QHBoxLayout(self.widget_11)
+        self.horizontalLayout_15.setSpacing(0)
+        self.horizontalLayout_15.setObjectName(u"horizontalLayout_15")
+        self.horizontalLayout_15.setContentsMargins(0, 0, 0, 0)
+        self.label_28 = QLabel(self.widget_11)
+        self.label_28.setObjectName(u"label_28")
+        self.label_28.setMinimumSize(QSize(136, 36))
+        self.label_28.setMaximumSize(QSize(136, 36))
+
+        self.horizontalLayout_15.addWidget(self.label_28)
+
+        self.comboBox_Province = QComboBox(self.widget_11)
+        self.comboBox_Province.setObjectName(u"comboBox_Province")
+        self.comboBox_Province.setMinimumSize(QSize(0, 36))
+        self.comboBox_Province.setMaximumSize(QSize(16777215, 36))
+        self.comboBox_Province.setStyleSheet(u"")
+        self.comboBox_Province.setEditable(False)
+
+        self.horizontalLayout_15.addWidget(self.comboBox_Province)
+
+
+        self.verticalLayout_6.addWidget(self.widget_11)
+
+        self.widget_12 = QWidget(self.widget_emergency_contact_2)
+        self.widget_12.setObjectName(u"widget_12")
+        self.widget_12.setMinimumSize(QSize(100, 0))
+        self.horizontalLayout_16 = QHBoxLayout(self.widget_12)
+        self.horizontalLayout_16.setSpacing(0)
+        self.horizontalLayout_16.setObjectName(u"horizontalLayout_16")
+        self.horizontalLayout_16.setContentsMargins(0, 0, 0, 0)
+        self.label_29 = QLabel(self.widget_12)
+        self.label_29.setObjectName(u"label_29")
+        self.label_29.setMinimumSize(QSize(136, 36))
+        self.label_29.setMaximumSize(QSize(136, 36))
+
+        self.horizontalLayout_16.addWidget(self.label_29)
+
+        self.comboBox_City = QComboBox(self.widget_12)
+        self.comboBox_City.setObjectName(u"comboBox_City")
+        self.comboBox_City.setMinimumSize(QSize(0, 36))
+        self.comboBox_City.setMaximumSize(QSize(16777215, 36))
+        self.comboBox_City.setStyleSheet(u"")
+        self.comboBox_City.setEditable(False)
+
+        self.horizontalLayout_16.addWidget(self.comboBox_City)
+
+
+        self.verticalLayout_6.addWidget(self.widget_12)
+
+        self.widget_13 = QWidget(self.widget_emergency_contact_2)
+        self.widget_13.setObjectName(u"widget_13")
+        self.widget_13.setMinimumSize(QSize(100, 0))
+        self.horizontalLayout_17 = QHBoxLayout(self.widget_13)
+        self.horizontalLayout_17.setSpacing(0)
+        self.horizontalLayout_17.setObjectName(u"horizontalLayout_17")
+        self.horizontalLayout_17.setContentsMargins(0, 0, 0, 0)
+        self.label_30 = QLabel(self.widget_13)
+        self.label_30.setObjectName(u"label_30")
+        self.label_30.setMinimumSize(QSize(136, 36))
+        self.label_30.setMaximumSize(QSize(136, 36))
+
+        self.horizontalLayout_17.addWidget(self.label_30)
+
+        self.comboBox_Barangay = QComboBox(self.widget_13)
+        self.comboBox_Barangay.setObjectName(u"comboBox_Barangay")
+        self.comboBox_Barangay.setMinimumSize(QSize(0, 36))
+        self.comboBox_Barangay.setMaximumSize(QSize(16777215, 36))
+        self.comboBox_Barangay.setStyleSheet(u"")
+        self.comboBox_Barangay.setEditable(False)
+
+        self.horizontalLayout_17.addWidget(self.comboBox_Barangay)
+
+
+        self.verticalLayout_6.addWidget(self.widget_13)
+
+        self.widget_14 = QWidget(self.widget_emergency_contact_2)
+        self.widget_14.setObjectName(u"widget_14")
+        self.widget_14.setMinimumSize(QSize(100, 0))
+        self.horizontalLayout_18 = QHBoxLayout(self.widget_14)
+        self.horizontalLayout_18.setSpacing(0)
+        self.horizontalLayout_18.setObjectName(u"horizontalLayout_18")
+        self.horizontalLayout_18.setContentsMargins(0, 0, 0, 0)
+        self.label_31 = QLabel(self.widget_14)
+        self.label_31.setObjectName(u"label_31")
+        self.label_31.setMinimumSize(QSize(136, 36))
+        self.label_31.setMaximumSize(QSize(136, 36))
+
+        self.horizontalLayout_18.addWidget(self.label_31)
+
+        self.txtStreet = QLineEdit(self.widget_14)
+        self.txtStreet.setObjectName(u"txtStreet")
+        self.txtStreet.setMinimumSize(QSize(0, 36))
+        self.txtStreet.setMaximumSize(QSize(16777215, 36))
+        self.txtStreet.setStyleSheet(u"")
+
+        self.horizontalLayout_18.addWidget(self.txtStreet)
+
+
+        self.verticalLayout_6.addWidget(self.widget_14)
+
+
+        self.verticalLayout.addWidget(self.widget_emergency_contact_2)
 
         self.horizontalLayout_2 = QHBoxLayout()
         self.horizontalLayout_2.setObjectName(u"horizontalLayout_2")
@@ -699,6 +842,18 @@ class Ui_AddNewUserDialog(object):
         self.label_22.setText(QCoreApplication.translate("AddNewUserDialog", u"Contact Person", None))
         self.widget_3.setProperty(u"class", QCoreApplication.translate("AddNewUserDialog", u"input-field", None))
         self.label_23.setText(QCoreApplication.translate("AddNewUserDialog", u"Contact Number", None))
+        self.label_26.setText(QCoreApplication.translate("AddNewUserDialog", u"Address", None))
+        self.widget_10.setProperty(u"class", QCoreApplication.translate("AddNewUserDialog", u"input-field", None))
+        self.label_27.setText(QCoreApplication.translate("AddNewUserDialog", u"Region:", None))
+        self.widget_11.setProperty(u"class", QCoreApplication.translate("AddNewUserDialog", u"input-field", None))
+        self.label_28.setText(QCoreApplication.translate("AddNewUserDialog", u"Province:", None))
+        self.widget_12.setProperty(u"class", QCoreApplication.translate("AddNewUserDialog", u"input-field", None))
+        self.label_29.setText(QCoreApplication.translate("AddNewUserDialog", u"City / Municipality:", None))
+        self.widget_13.setProperty(u"class", QCoreApplication.translate("AddNewUserDialog", u"input-field", None))
+        self.label_30.setText(QCoreApplication.translate("AddNewUserDialog", u"Barangay:", None))
+        self.widget_14.setProperty(u"class", QCoreApplication.translate("AddNewUserDialog", u"input-field", None))
+        self.label_31.setText(QCoreApplication.translate("AddNewUserDialog", u"Street Details:", None))
+        self.txtStreet.setPlaceholderText(QCoreApplication.translate("AddNewUserDialog", u"House/Unit No., Block/Lot, Street, Subdivision", None))
         self.btnCancel.setText(QCoreApplication.translate("AddNewUserDialog", u"Cancel", None))
         self.btnCancel.setProperty(u"class", QCoreApplication.translate("AddNewUserDialog", u"button-normal", None))
         self.btnSave.setText(QCoreApplication.translate("AddNewUserDialog", u"Save", None))
