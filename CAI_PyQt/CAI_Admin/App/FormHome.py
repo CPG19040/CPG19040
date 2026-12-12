@@ -1582,7 +1582,7 @@ class Ui_Home(object):
         self.scrollArea_classlist.setAlignment(Qt.AlignHCenter|Qt.AlignTop)
         self.container = QWidget()
         self.container.setObjectName(u"container")
-        self.container.setGeometry(QRect(0, 0, 100, 30))
+        self.container.setGeometry(QRect(0, 0, 794, 600))
         self.gridLayout_stud_card = QGridLayout(self.container)
         self.gridLayout_stud_card.setObjectName(u"gridLayout_stud_card")
         self.scrollArea_classlist.setWidget(self.container)
@@ -1844,6 +1844,37 @@ class Ui_Home(object):
 
         self.layout_stud_info.addWidget(self.frame_contact_info)
 
+        self.label_54 = QLabel(self.sub_info_panel)
+        self.label_54.setObjectName(u"label_54")
+        self.label_54.setMinimumSize(QSize(0, 30))
+        self.label_54.setMaximumSize(QSize(16777215, 20))
+        self.label_54.setFont(font3)
+        self.label_54.setStyleSheet(u"background-color: transparent; color: rgb(253, 64, 115); font: 12pt \"Inter Medium\";")
+
+        self.layout_stud_info.addWidget(self.label_54)
+
+        self.frame_address = QFrame(self.sub_info_panel)
+        self.frame_address.setObjectName(u"frame_address")
+        self.frame_address.setFont(font)
+        self.frame_address.setStyleSheet(u"")
+        self.horizontalLayout_21 = QHBoxLayout(self.frame_address)
+        self.horizontalLayout_21.setObjectName(u"horizontalLayout_21")
+        self.label_full_address = QLabel(self.frame_address)
+        self.label_full_address.setObjectName(u"label_full_address")
+        sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Preferred)
+        sizePolicy1.setHorizontalStretch(0)
+        sizePolicy1.setVerticalStretch(0)
+        sizePolicy1.setHeightForWidth(self.label_full_address.sizePolicy().hasHeightForWidth())
+        self.label_full_address.setSizePolicy(sizePolicy1)
+        self.label_full_address.setFont(font)
+        self.label_full_address.setStyleSheet(u"")
+        self.label_full_address.setWordWrap(True)
+
+        self.horizontalLayout_21.addWidget(self.label_full_address)
+
+
+        self.layout_stud_info.addWidget(self.frame_address)
+
         self.widget_21 = QWidget(self.sub_info_panel)
         self.widget_21.setObjectName(u"widget_21")
         self.horizontalLayout_23 = QHBoxLayout(self.widget_21)
@@ -1865,9 +1896,9 @@ class Ui_Home(object):
 
         self.layout_stud_info.addWidget(self.widget_21)
 
-        self.verticalSpacer_7 = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
+        self.verticalSpacer_6 = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
 
-        self.layout_stud_info.addItem(self.verticalSpacer_7)
+        self.layout_stud_info.addItem(self.verticalSpacer_6)
 
         self.layout_stud_lesson_progress = QHBoxLayout()
         self.layout_stud_lesson_progress.setObjectName(u"layout_stud_lesson_progress")
@@ -1886,15 +1917,6 @@ class Ui_Home(object):
 
 
         self.verticalLayout_3.addWidget(self.sub_info_panel)
-
-        self.widget_2 = QWidget(self.InformationPanel)
-        self.widget_2.setObjectName(u"widget_2")
-        self.widget_2.setMaximumSize(QSize(16777215, 200))
-        self.verticalLayout_22 = QVBoxLayout(self.widget_2)
-        self.verticalLayout_22.setObjectName(u"verticalLayout_22")
-        self.verticalLayout_22.setContentsMargins(0, 0, 0, 0)
-
-        self.verticalLayout_3.addWidget(self.widget_2)
 
 
         self.horizontalLayout_15.addWidget(self.InformationPanel)
@@ -2444,9 +2466,6 @@ class Ui_Home(object):
 
         self.label_Adviser = QLabel(self.pageSections)
         self.label_Adviser.setObjectName(u"label_Adviser")
-        sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Preferred)
-        sizePolicy1.setHorizontalStretch(0)
-        sizePolicy1.setVerticalStretch(0)
         sizePolicy1.setHeightForWidth(self.label_Adviser.sizePolicy().hasHeightForWidth())
         self.label_Adviser.setSizePolicy(sizePolicy1)
         self.label_Adviser.setMinimumSize(QSize(150, 0))
@@ -3036,7 +3055,7 @@ class Ui_Home(object):
         self.scrollArea_settings.setWidgetResizable(True)
         self.scrollAreaWidgetContents_5 = QWidget()
         self.scrollAreaWidgetContents_5.setObjectName(u"scrollAreaWidgetContents_5")
-        self.scrollAreaWidgetContents_5.setGeometry(QRect(0, 0, 461, 938))
+        self.scrollAreaWidgetContents_5.setGeometry(QRect(0, 0, 463, 935))
         self.verticalLayout_10 = QVBoxLayout(self.scrollAreaWidgetContents_5)
         self.verticalLayout_10.setObjectName(u"verticalLayout_10")
         self.verticalLayout_10.setContentsMargins(0, 0, 0, 12)
@@ -3897,6 +3916,9 @@ class Ui_Home(object):
         self.label_56.setText(QCoreApplication.translate("Home", u"Mobile:", None))
         self.label_56.setProperty(u"class", QCoreApplication.translate("Home", u"label-faded", None))
         self.label_contact_number.setText(QCoreApplication.translate("Home", u"null", None))
+        self.label_54.setText(QCoreApplication.translate("Home", u"Address", None))
+        self.frame_address.setProperty(u"class", QCoreApplication.translate("Home", u"group-box", None))
+        self.label_full_address.setText(QCoreApplication.translate("Home", u"-", None))
         self.btnEditStudent.setText(QCoreApplication.translate("Home", u" Edit", None))
         self.btnEditStudent.setProperty(u"class", QCoreApplication.translate("Home", u"button-normal", None))
         self.label_2.setText(QCoreApplication.translate("Home", u"Lessons Taken", None))

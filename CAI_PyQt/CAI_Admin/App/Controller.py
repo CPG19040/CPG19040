@@ -746,6 +746,7 @@ class Controller:
             return
 
         sid = lname = fname = mname = section = gender = contact_person = contact_num = "N/A"
+        street_address = barangay = city_mun = province = region = ""
 
         if not clicked_card and not student_id:
             self.ui.label_section.setText(section)
@@ -772,7 +773,8 @@ class Controller:
         self.last_selected_card = None # Reset
 
         if selected_row:
-            sid, lname, fname, mname, section, gender, *_, contact_person, contact_num = selected_row
+            (sid, lname, fname, mname, section, gender, *_, contact_person, contact_num, 
+             street_address, barangay, city_mun, province, region, _) = selected_row
 
         # Unselect the previous card
         if self.last_selected_card:
@@ -802,6 +804,9 @@ class Controller:
         self.ui.label_contact_person.setText(f"{contact_person}")
         contact_num = self.app.utility.format_phone_number(str(contact_num))
         self.ui.label_contact_number.setText(contact_num)
+        addr_parts = [street_address, barangay, city_mun, province, region]
+        full_address = ", ".join(p for p in addr_parts if p)
+        self.ui.label_full_address.setText(full_address)
 
         self.app.utility.animate_slide(self.ui.sub_info_panel, show=True, direction="right")
 

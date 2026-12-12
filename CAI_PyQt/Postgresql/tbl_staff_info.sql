@@ -13,6 +13,12 @@ CREATE TABLE cai.tbl_staff_info (
     profile_pic       BYTEA,
     contact_person    VARCHAR(255),
     contact_number    VARCHAR(20),
+    street_address    VARCHAR(255),
+    barangay          VARCHAR(100),
+    city_mun          VARCHAR(100),
+    province          VARCHAR(100),
+    region            VARCHAR(100),
+    psgc_id           VARCHAR(20),
     new_user          BOOLEAN NOT NULL DEFAULT TRUE
 );
 

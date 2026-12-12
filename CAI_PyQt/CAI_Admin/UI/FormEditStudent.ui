@@ -740,7 +740,7 @@ QScrollArea QWidget #qt_scrollarea_corner {
            </widget>
           </item>
           <item>
-           <widget class="Line" name="line">
+           <widget class="Line" name="line_1">
             <property name="orientation">
              <enum>Qt::Horizontal</enum>
             </property>

@@ -508,12 +508,12 @@ class Ui_EditStudentDialog(object):
 
         self.verticalLayout_8.addWidget(self.widget_3)
 
-        self.line = QFrame(self.scrollAreaWidgetContents)
-        self.line.setObjectName(u"line")
-        self.line.setFrameShape(QFrame.Shape.HLine)
-        self.line.setFrameShadow(QFrame.Shadow.Sunken)
+        self.line_1 = QFrame(self.scrollAreaWidgetContents)
+        self.line_1.setObjectName(u"line_1")
+        self.line_1.setFrameShape(QFrame.Shape.HLine)
+        self.line_1.setFrameShadow(QFrame.Shadow.Sunken)
 
-        self.verticalLayout_8.addWidget(self.line)
+        self.verticalLayout_8.addWidget(self.line_1)
 
         self.widget_2 = QWidget(self.scrollAreaWidgetContents)
         self.widget_2.setObjectName(u"widget_2")

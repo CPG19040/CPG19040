@@ -6,11 +6,28 @@ from PySide6.QtGui import QStandardItemModel, QStandardItem, QImage, QPixmap
 from PySide6.QtWidgets import QApplication, QDialog, QFileDialog
 from PySide6.QtCore import QCoreApplication, QSettings, Qt
 
+from App.AddressHelper import PHAddressController
 from App.FormAddNewStudent import Ui_AddNewStudentDialog
 from App.FormEditStudent import Ui_EditStudentDialog
 
 from App.Tools import CircularProgress, CustomMessageBox
 from App.Style import Light_Theme, Dark_Theme
+
+
+def get_city_or_mun_name(record) -> str | None:
+    """Extracts the city/municipality name across all PSGC city classifications."""
+    for attr in (
+        "municipality",
+        "component_city",
+        "highly_urbanized_city",
+        "independent_component_city",
+        "submunicipality",
+    ):
+        val = getattr(record, attr, None)
+        if val:
+            return val
+    return None
+
 
 class Student:
 
@@ -432,6 +449,15 @@ class AddNewStudentDialog(QDialog, Ui_AddNewStudentDialog):
         self.util.populate_pulldown(self.cmbSection, sql, add_empty=True)
         self.util.populate_pulldown(self.cmbSection_2, sql, add_empty=True)
 
+        self.address_ctrl = PHAddressController(
+            cmb_region=self.comboBox_Region,
+            cmb_province=self.comboBox_Province,
+            cmb_city_mun=self.comboBox_City,
+            cmb_barangay=self.comboBox_Barangay,
+            txt_street=self.txtStreet,
+            parent=self,
+        )
+
     def _get_resize_edge(self, pos):
         """Determine which edge or corner the mouse is over based on RESIZE_MARGIN."""
         rect = self.rect()
@@ -531,14 +557,14 @@ class AddNewStudentDialog(QDialog, Ui_AddNewStudentDialog):
             self.import_from_csv(self.txtCSVPath.text())
             return
 
-        sy1 = self.spinBox_SY1.value()
-        sy2 = self.spinBox_SY2.value()
-        firstname = self.txtFirstName.text().strip()
-        middlename = self.txtMiddleName.text().strip()
-        lastname = self.txtLastName.text().strip()
-        section = self.cmbSection.currentData()
-        password = self.txtPassword.text()
-        gender = self.cmbGender.currentText()
+        sy1            = self.spinBox_SY1.value()
+        sy2            = self.spinBox_SY2.value()
+        firstname      = self.txtFirstName.text().strip()
+        middlename     = self.txtMiddleName.text().strip()
+        lastname       = self.txtLastName.text().strip()
+        section        = self.cmbSection.currentData()
+        password       = self.txtPassword.text()
+        gender         = self.cmbGender.currentText()
         contact_person = self.txtContactPerson.text().strip()
         contact_number = self.txtContactNum.text().strip()
 
@@ -561,6 +587,8 @@ class AddNewStudentDialog(QDialog, Ui_AddNewStudentDialog):
             CustomMessageBox.warning(self, "Validation Failed", "\n".join(errors))
             return
 
+        addr = self.address_ctrl.get_address_data()
+
         sql = 'INSERT INTO cai.tbl_student_info(\n'
         sql += '    school_year\n'
         sql += "    ,studentid\n"
@@ -573,10 +601,16 @@ class AddNewStudentDialog(QDialog, Ui_AddNewStudentDialog):
         sql += '    ,profile_pic\n'
         sql += '    ,contact_person\n'
         sql += '    ,contact_number\n'
+        sql += "    ,street_address\n"
+        sql += "    ,barangay\n"
+        sql += "    ,city_mun\n"
+        sql += "    ,province\n"
+        sql += "    ,region\n"
+        sql += "    ,psgc_id\n"
         sql += ')\n'
         sql += "VALUES (%s, \n"
         sql += "    to_char(CURRENT_DATE, 'YYYY') || '-' || lpad(nextval('cai.student_id_seq')::text, 4, '0') || '-STU', \n"
-        sql += "    %s, %s, %s, %s, %s, %s, %s, %s, %s);"
+        sql += "    %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s);"
 
         self.db_tools.execute_query(sql, (
             f"{sy1}-{sy2}",
@@ -588,7 +622,13 @@ class AddNewStudentDialog(QDialog, Ui_AddNewStudentDialog):
             gender,
             psycopg2.Binary(self.binaryImage) if self.binaryImage else None,
             contact_person,
-            contact_number
+            contact_number,
+            addr['street'],
+            addr['barangay'],
+            addr['city_municipality'],
+            addr['province'],
+            addr['region'],
+            addr['psgc_id']
             )
         )
         CustomMessageBox.success(self, "Success", "Student registered successfully!")
@@ -805,6 +845,12 @@ class AddNewStudentDialog(QDialog, Ui_AddNewStudentDialog):
         sql += '    ,stud.profile_pic\n'
         sql += '    ,stud.contact_person\n'
         sql += '    ,stud.contact_number\n'
+        sql += "    ,street_address\n"
+        sql += "    ,barangay\n"
+        sql += "    ,city_mun\n"
+        sql += "    ,province\n"
+        sql += "    ,region\n"
+        sql += "    ,psgc_id\n"
         sql += 'FROM\n'
         sql += '    cai.tbl_student_info stud\n'
         sql += 'LEFT JOIN\n'
@@ -900,7 +946,10 @@ class StudentEditorDialog(QDialog, Ui_EditStudentDialog):
         record = self.get_student_info(studentid)
 
         if record:
-            sy, _, lname, fname, mname, sectionid, gender, _, self.image_data, contact_person, contact_num = record
+            (
+                sy, _, lname, fname, mname, sectionid, gender, _, self.image_data, contact_person,
+                contact_num, street_address, barangay, city_mun, province, region, _
+            ) = record
 
             # --- Add Profile Picture Logic Here ---
             if self.image_data:
@@ -927,6 +976,17 @@ class StudentEditorDialog(QDialog, Ui_EditStudentDialog):
         self.txtContactPerson.setText(f"{contact_person}")
         self.txtContactNum.setText(f"{contact_num}")
 
+        self.address_ctrl = PHAddressController(
+            cmb_region=self.comboBox_Region,
+            cmb_province=self.comboBox_Province,
+            cmb_city_mun=self.comboBox_City,
+            cmb_barangay=self.comboBox_Barangay,
+            txt_street=self.txtStreet,
+            parent=self,
+        )
+
+        self.address_ctrl.set_address(region, province, city_mun, barangay, street_address)
+        
     def _get_resize_edge(self, pos):
         """Determine which edge or corner the mouse is over based on RESIZE_MARGIN."""
         rect = self.rect()
@@ -1016,6 +1076,12 @@ class StudentEditorDialog(QDialog, Ui_EditStudentDialog):
         sql += '    ,stud.profile_pic\n'
         sql += '    ,stud.contact_person\n'
         sql += '    ,stud.contact_number\n'
+        sql += "    ,street_address\n"
+        sql += "    ,barangay\n"
+        sql += "    ,city_mun\n"
+        sql += "    ,province\n"
+        sql += "    ,region\n"
+        sql += "    ,psgc_id\n"
         sql += 'FROM\n'
         sql += '    cai.tbl_student_info stud\n'
         sql += 'LEFT JOIN\n'
@@ -1038,14 +1104,14 @@ class StudentEditorDialog(QDialog, Ui_EditStudentDialog):
     def edit(self, studentid):
 
         try:
-            sy1 = self.spinBox_SY1.value()
-            sy2 = self.spinBox_SY2.value()
-            firstname = self.txtFirstName.text().strip()
-            middlename = self.txtMiddleName.text().strip()
-            lastname = self.txtLastName.text().strip()
-            section = self.cmbSection.currentData()
-            password = self.txtPassword.text()
-            gender = self.cmbGender.currentText()
+            sy1            = self.spinBox_SY1.value()
+            sy2            = self.spinBox_SY2.value()
+            firstname      = self.txtFirstName.text().strip()
+            middlename     = self.txtMiddleName.text().strip()
+            lastname       = self.txtLastName.text().strip()
+            section        = self.cmbSection.currentData()
+            password       = self.txtPassword.text()
+            gender         = self.cmbGender.currentText()
             contact_person = self.txtContactPerson.text().strip()
             contact_number = self.txtContactNum.text().strip()
 
@@ -1067,6 +1133,8 @@ class StudentEditorDialog(QDialog, Ui_EditStudentDialog):
             if errors:
                 CustomMessageBox.warning(self, "Validation Failed", "\n".join(errors))
                 return
+
+            addr = self.address_ctrl.get_address_data()
 
             sql  = "UPDATE cai.tbl_student_info\n"
             sql += "SET\n"
@@ -1091,6 +1159,12 @@ class StudentEditorDialog(QDialog, Ui_EditStudentDialog):
             sql += "    ,gender = %s\n"
             sql += "    ,contact_person = %s\n"
             sql += "    ,contact_number = %s\n"
+            sql += "    ,street_address = %s\n"
+            sql += "    ,barangay = %s\n"
+            sql += "    ,city_mun = %s\n"
+            sql += "    ,province = %s\n"
+            sql += "    ,region = %s\n"
+            sql += "    ,psgc_id = %s\n"
             sql += "    ,profile_pic = %s\n"
             sql += "WHERE\n"
             sql += "    studentid = %s\n"
@@ -1099,6 +1173,12 @@ class StudentEditorDialog(QDialog, Ui_EditStudentDialog):
                 gender,
                 contact_person,
                 contact_number,
+                addr['street'],
+                addr['barangay'],
+                addr['city_municipality'],
+                addr['province'],
+                addr['region'],
+                addr['psgc_id'],
                 self.image_data,
                 studentid
             ])

@@ -679,7 +679,8 @@ class Light_Theme:
 
         #grp_SectionInfo QLabel,
         #frame_student_info QLabel,
-        #frame_contact_info QLabel {
+        #frame_contact_info QLabel,
+        #frame_address QLabel {
             font: 11pt "Inter";
         }
 
@@ -2621,7 +2622,8 @@ class Dark_Theme:
 
         #grp_SectionInfo QLabel,
         #frame_student_info QLabel,
-        #frame_contact_info QLabel {
+        #frame_contact_info QLabel,
+        #frame_address QLabel {
             font: 11pt "Inter";
         }
 
