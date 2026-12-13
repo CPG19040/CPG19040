@@ -398,7 +398,7 @@ class Ui_EditUserDialog(object):
         self.scrollArea.setWidgetResizable(True)
         self.scrollAreaWidgetContents = QWidget()
         self.scrollAreaWidgetContents.setObjectName(u"scrollAreaWidgetContents")
-        self.scrollAreaWidgetContents.setGeometry(QRect(0, 0, 756, 696))
+        self.scrollAreaWidgetContents.setGeometry(QRect(0, -37, 756, 738))
         self.verticalLayout_7 = QVBoxLayout(self.scrollAreaWidgetContents)
         self.verticalLayout_7.setObjectName(u"verticalLayout_7")
         self.verticalLayout_7.setContentsMargins(0, 0, 0, 0)
@@ -803,6 +803,32 @@ class Ui_EditUserDialog(object):
 
         self.verticalLayout_6.addWidget(self.widget_14)
 
+        self.widget_15 = QWidget(self.widget_form_4)
+        self.widget_15.setObjectName(u"widget_15")
+        self.horizontalLayout_18 = QHBoxLayout(self.widget_15)
+        self.horizontalLayout_18.setSpacing(0)
+        self.horizontalLayout_18.setObjectName(u"horizontalLayout_18")
+        self.horizontalLayout_18.setContentsMargins(0, 0, 0, 0)
+        self.label_17 = QLabel(self.widget_15)
+        self.label_17.setObjectName(u"label_17")
+        self.label_17.setMinimumSize(QSize(136, 36))
+        self.label_17.setMaximumSize(QSize(136, 36))
+        self.label_17.setAlignment(Qt.AlignCenter)
+
+        self.horizontalLayout_18.addWidget(self.label_17)
+
+        self.comboBox_Barangay = QComboBox(self.widget_15)
+        self.comboBox_Barangay.setObjectName(u"comboBox_Barangay")
+        self.comboBox_Barangay.setMinimumSize(QSize(0, 36))
+        self.comboBox_Barangay.setMaximumSize(QSize(16777215, 36))
+        self.comboBox_Barangay.setStyleSheet(u"")
+        self.comboBox_Barangay.setEditable(False)
+
+        self.horizontalLayout_18.addWidget(self.comboBox_Barangay)
+
+
+        self.verticalLayout_6.addWidget(self.widget_15)
+
         self.widget_10 = QWidget(self.widget_form_4)
         self.widget_10.setObjectName(u"widget_10")
         self.horizontalLayout_14 = QHBoxLayout(self.widget_10)
@@ -910,6 +936,8 @@ class Ui_EditUserDialog(object):
         self.label_15.setText(QCoreApplication.translate("EditUserDialog", u"Province", None))
         self.widget_14.setProperty(u"class", QCoreApplication.translate("EditUserDialog", u"input-field", None))
         self.label_16.setText(QCoreApplication.translate("EditUserDialog", u"City / Municipality", None))
+        self.widget_15.setProperty(u"class", QCoreApplication.translate("EditUserDialog", u"input-field", None))
+        self.label_17.setText(QCoreApplication.translate("EditUserDialog", u"Barangay", None))
         self.widget_10.setProperty(u"class", QCoreApplication.translate("EditUserDialog", u"input-field", None))
         self.label_27.setText(QCoreApplication.translate("EditUserDialog", u"Street Details", None))
         self.txtStreet.setPlaceholderText(QCoreApplication.translate("EditUserDialog", u"House/Unit No., Block/Lot, Street, Subdivision", None))

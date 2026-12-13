@@ -5,6 +5,7 @@ from PySide6.QtWidgets import QApplication, QDialog
 from PySide6.QtGui import QImage, QPixmap, QStandardItemModel, QStandardItem
 from PySide6.QtCore import QSettings, Qt
 
+from App.AddressHelper import PHAddressController
 from App.FormAddNewUser import Ui_AddNewUserDialog
 from App.FormEditUser import Ui_EditUserDialog
 from App.Tools import CustomMessageBox
@@ -22,8 +23,8 @@ class Staff:
     def count(self):
         sql = """
             SELECT
-                COUNT(*) 
-            FROM 
+                COUNT(*)
+            FROM
                 cai.tbl_staff_info a, cai.tbl_staff_positions b
             WHERE
                 a.positionid = b.position_id AND
@@ -86,17 +87,23 @@ class Staff:
     def get_user_info(self, school_id):
         sql = """
                 SELECT
-                    user_id,
-                    school_id,
-                    firstname,
-                    middlename,
-                    lastname,
-                    username,
-                    positionid,
-                    profile_pic,
-                    contact_person,
-                    contact_number,
-                    new_user
+                    user_id
+                    ,school_id
+                    ,firstname
+                    ,middlename
+                    ,lastname
+                    ,username
+                    ,positionid
+                    ,profile_pic
+                    ,contact_person
+                    ,contact_number
+                    ,street_address
+                    ,barangay
+                    ,city_mun
+                    ,province
+                    ,region
+                    ,psgc_id
+                    ,new_user
                 FROM cai.tbl_staff_info
                 WHERE school_id = %s
             """
@@ -126,7 +133,7 @@ class Staff:
         sql += 'WHERE 1 = 1\n'
 
         params = []
-        
+
         if text:
             sql += '    AND (\n'
             sql += '        A.school_id ILIKE %s OR\n'
@@ -148,8 +155,8 @@ class Staff:
         try:
 
             conn = self.db_tools.get_connection()
-            conn.autocommit = False 
-            
+            conn.autocommit = False
+
             with conn.cursor() as cursor:
                 cursor.execute(sql, tuple(params))
                 headers = [desc[0] for desc in cursor.description]
@@ -181,7 +188,7 @@ class Staff:
                         model.setItem(row_idx, col_idx, item)
 
                 return model
-            
+
         except Exception as e:
             self.logger.error(f"Database Error: {str(e)}")
 
@@ -199,7 +206,7 @@ class Staff:
         """
         conn = None
         cur = None
-        
+
         try:
             conn = self.db_tools.get_connection()
             cur = conn.cursor()
@@ -217,10 +224,10 @@ class Staff:
             sql += "    user_id, school_id, firstname, middlename, lastname, \n"
             sql += "    username, password, profile_pic, new_user, %s \n"
             sql += "FROM moved_rows"
-            
+
             userid = self.get_userid(user["school_id"])
             cur.execute(sql, (staff_id, userid))
-            
+
             actionStr = f"Deleted user ({staff_id})"
             sql  = "INSERT INTO cai.tbl_audit_trail(user_id, username, action)\n"
             sql += "VALUES (%s, %s, %s);\n"
@@ -278,20 +285,29 @@ class AddUserDialog(QDialog, Ui_AddNewUserDialog):
         self.btnSave.clicked.connect(lambda: self.register_user(user))
         self.btnCancel.clicked.connect(self.reject)
 
+        self.address_ctrl = PHAddressController(
+            cmb_region=self.comboBox_Region,
+            cmb_province=self.comboBox_Province,
+            cmb_city_mun=self.comboBox_City,
+            cmb_barangay=self.comboBox_Barangay,
+            txt_street=self.txtStreet,
+            parent=self,
+        )
+
     def _get_resize_edge(self, pos):
         """Determine which edge or corner the mouse is over based on RESIZE_MARGIN."""
         rect = self.rect()
         x, y = pos.x(), pos.y()
         w, h = rect.width(), rect.height()
-        
+
         edge = None
-        
+
         # Horizontal edges
         if x <= self.RESIZE_MARGIN:
             edge = Qt.Edge.LeftEdge
         elif x >= w - self.RESIZE_MARGIN:
             edge = Qt.Edge.RightEdge
-            
+
         # Vertical edges
         if y <= self.RESIZE_MARGIN:
             if edge is None:
@@ -303,7 +319,7 @@ class AddUserDialog(QDialog, Ui_AddNewUserDialog):
                 edge = Qt.Edge.BottomEdge
             else:
                 edge |= Qt.Edge.BottomEdge
-                
+
         return edge
 
     def _update_cursor_shape(self, edge):
@@ -329,7 +345,7 @@ class AddUserDialog(QDialog, Ui_AddNewUserDialog):
         if event.button() == Qt.LeftButton:
             pos = event.position().toPoint()
             edge = self._get_resize_edge(pos)
-            
+
             # 1. If clicking near any edge/corner, resize the window
             if edge:
                 self.windowHandle().startSystemResize(edge)
@@ -341,7 +357,7 @@ class AddUserDialog(QDialog, Ui_AddNewUserDialog):
                 self.windowHandle().startSystemMove()
                 event.accept()
                 return
-            
+
         super().mousePressEvent(event)
 
     def setup_ui_elements(self):
@@ -396,6 +412,8 @@ class AddUserDialog(QDialog, Ui_AddNewUserDialog):
             CustomMessageBox.warning(self, "Validation Failed", f"Username '{data['uname']}' is already taken.")
             return
 
+        addr = self.address_ctrl.get_address_data()
+
         # Proceed to Registration
         try:
             sql = """
@@ -410,10 +428,16 @@ class AddUserDialog(QDialog, Ui_AddNewUserDialog):
                     ,profile_pic
                     ,contact_person
                     ,contact_number
+                    ,street_address
+                    ,barangay
+                    ,city_mun
+                    ,province
+                    ,region
+                    ,psgc_id
                 )
-                VALUES ( 
+                VALUES (
                     to_char(CURRENT_DATE, 'YYYY') || '-' || lpad(nextval('cai.staff_id_seq')::text, 4, '0') || '-STA',
-                    %s, %s, %s, %s, %s, %s, %s, %s, %s);
+                    %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s);
             """
 
             self.db_tools.execute_query(sql, (
@@ -425,7 +449,13 @@ class AddUserDialog(QDialog, Ui_AddNewUserDialog):
                 data["pos"],
                 psycopg2.Binary(self.binaryImage) if self.binaryImage else None,
                 data["contact_person"],
-                data["contact_number"]
+                data["contact_number"],
+                addr['street'],
+                addr['barangay'],
+                addr['city_municipality'],
+                addr['province'],
+                addr['region'],
+                addr['psgc_id']
             ))
 
             actionStr = f"Added a staff: {data['lname']}, {data['fname']} as {self.comboBox_position.currentText()}"
@@ -484,11 +514,11 @@ class EditUserDialog(QDialog, Ui_EditUserDialog):
         self.util.populate_pulldown(self.comboBox_position, sql)
 
         self.binaryImage = None
-        self.user = user
-        self.mode = mode
-        self.school_id = school_id
+        self.user        = user
+        self.mode        = mode
+        self.school_id   = school_id
         self.profile_pic = self.staff.get_user_profile_pic(self.school_id, self.label_profile_pic.width())
-        self.userObj = self.staff.get_user_info(self.school_id)
+        self.userObj     = self.staff.get_user_info(self.school_id)
 
         if self.userObj:
             self.lineEdit_firstname.setText(self.userObj.get('firstname', ''))
@@ -498,6 +528,23 @@ class EditUserDialog(QDialog, Ui_EditUserDialog):
             self.txtContactPerson.setText(self.userObj.get('contact_person', ''))
             self.txtContactNum.setText(self.userObj.get('contact_number', ''))
 
+            self.address_ctrl = PHAddressController(
+                cmb_region=self.comboBox_Region,
+                cmb_province=self.comboBox_Province,
+                cmb_city_mun=self.comboBox_City,
+                cmb_barangay=self.comboBox_Barangay,
+                txt_street=self.txtStreet,
+                parent=self,
+            )
+            
+            self.address_ctrl.set_address(
+                self.userObj.get('region', ''),
+                self.userObj.get('province', ''),
+                self.userObj.get('city_mun', ''),
+                self.userObj.get('barangay', ''),
+                self.userObj.get('street_address', '')
+            )
+
             sec_index = self.comboBox_position.findData(self.userObj.get('positionid', ''))
             if sec_index != -1:
                 self.comboBox_position.setCurrentIndex(sec_index)
@@ -506,6 +553,7 @@ class EditUserDialog(QDialog, Ui_EditUserDialog):
             self.label_profile_pic.setPixmap(self.profile_pic)
 
         self.txtContactNum.textChanged.connect(lambda: self.util.format_as_you_type(self.txtContactNum))
+        
 
         self.btnUploadPhoto.clicked.connect(self.update_photo)
         self.btnUpdate.clicked.connect(self.update_user)
@@ -516,15 +564,15 @@ class EditUserDialog(QDialog, Ui_EditUserDialog):
         rect = self.rect()
         x, y = pos.x(), pos.y()
         w, h = rect.width(), rect.height()
-        
+
         edge = None
-        
+
         # Horizontal edges
         if x <= self.RESIZE_MARGIN:
             edge = Qt.Edge.LeftEdge
         elif x >= w - self.RESIZE_MARGIN:
             edge = Qt.Edge.RightEdge
-            
+
         # Vertical edges
         if y <= self.RESIZE_MARGIN:
             if edge is None:
@@ -536,7 +584,7 @@ class EditUserDialog(QDialog, Ui_EditUserDialog):
                 edge = Qt.Edge.BottomEdge
             else:
                 edge |= Qt.Edge.BottomEdge
-                
+
         return edge
 
     def _update_cursor_shape(self, edge):
@@ -562,7 +610,7 @@ class EditUserDialog(QDialog, Ui_EditUserDialog):
         if event.button() == Qt.LeftButton:
             pos = event.position().toPoint()
             edge = self._get_resize_edge(pos)
-            
+
             # 1. If clicking near any edge/corner, resize the window
             if edge:
                 self.windowHandle().startSystemResize(edge)
@@ -574,7 +622,7 @@ class EditUserDialog(QDialog, Ui_EditUserDialog):
                 self.windowHandle().startSystemMove()
                 event.accept()
                 return
-            
+
         super().mousePressEvent(event)
 
     def update_photo(self):
@@ -632,6 +680,8 @@ class EditUserDialog(QDialog, Ui_EditUserDialog):
                 CustomMessageBox.warning(self, "Validation Failed", f"Username '{ui_data['uname']}' is already taken.")
                 return
 
+        addr = self.address_ctrl.get_address_data()
+
         # 6. Proceed to Registration
         try:
             sql  = 'UPDATE cai.tbl_staff_info\n'
@@ -664,10 +714,22 @@ class EditUserDialog(QDialog, Ui_EditUserDialog):
 
             sql += '    ,contact_person = %s\n'
             sql += '    ,contact_number = %s\n'
+            sql += "    ,street_address = %s\n"
+            sql += "    ,barangay = %s\n"
+            sql += "    ,city_mun = %s\n"
+            sql += "    ,province = %s\n"
+            sql += "    ,region = %s\n"
+            sql += "    ,psgc_id = %s\n"
 
             params.extend([
                 ui_data["contact_person"],
-                ui_data["contact_number"]
+                ui_data["contact_number"],
+                addr['street'],
+                addr['barangay'],
+                addr['city_municipality'],
+                addr['province'],
+                addr['region'],
+                addr['psgc_id'],
             ])
 
             sql += "WHERE\n"
