@@ -414,6 +414,20 @@ class AddNewStudentDialog(QDialog, Ui_AddNewStudentDialog):
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
         self.setMouseTracking(True)
 
+        combo_boxes = [
+            self.cmbSection,
+            self.cmbGender,
+            self.cmbSection_2,
+            self.comboBox_Region,
+            self.comboBox_Province,
+            self.comboBox_City,
+            self.comboBox_Barangay
+        ]
+
+        for cmb in combo_boxes:
+            cmb.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+            cmb.wheelEvent = lambda event: event.ignore()
+
         self.btnMinimize.clicked.connect(self.showMinimized)
         self.btnClose.clicked.connect(self.reject)
 
@@ -905,6 +919,19 @@ class StudentEditorDialog(QDialog, Ui_EditStudentDialog):
         self.setWindowFlags(Qt.WindowType.FramelessWindowHint) # Remove OS default window frame
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
         self.setMouseTracking(True)
+
+        combo_boxes = [
+            self.cmbSection,
+            self.cmbGender,
+            self.comboBox_Region,
+            self.comboBox_Province,
+            self.comboBox_City,
+            self.comboBox_Barangay
+        ]
+
+        for cmb in combo_boxes:
+            cmb.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+            cmb.wheelEvent = lambda event: event.ignore()
 
         self.btnMinimize.clicked.connect(self.showMinimized)
         self.btnClose.clicked.connect(self.reject)

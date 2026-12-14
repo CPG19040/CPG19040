@@ -34,7 +34,7 @@
     font: 10pt &quot;Inter&quot;;
 }
 
-#AddNewStudentDialog {
+QDialog {
     background: transparent;
 }
 
@@ -43,6 +43,7 @@
 #line_3 {
     background-color: #deddda;
 }
+
 
 #frame_header {
     background-color: #deddda;
@@ -58,6 +59,29 @@
     color: #111827;
 }
 
+#widget_window_buttons {
+    background: transparent;
+}
+
+#btnMinimize {
+    border-radius: 12px;
+    background-color: transparent;
+}
+
+#btnMinimize:hover {
+    background-color: #f8e45c;
+}
+
+#btnClose {
+    border-radius: 12px;
+    background-color: transparent;
+}
+
+#btnClose:hover {
+    background-color: #f66151;
+}
+
+
 #widget_body {
     background-color: #deddda;
     border: 1px solid #7a7a7a;
@@ -66,21 +90,25 @@
 
 #btnBrowseCSV {
     font: 10pt &quot;Inter&quot;;
-    background-color: #f3f4f6;
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #ffffff, stop:1 #d8ecf6);
+    border: 1px solid #9a9996;
     color: #1f2937;
-    border: 1px solid #999;
     border-top-right-radius: 18px;
     border-bottom-right-radius: 18px;
 }
 
 #btnBrowseCSV:hover {
-    background-color: #ffffff;
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #ffffff, stop:1 #f2f6f8);
+}
+
+#btnBrowseCSV:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #dce5e9, stop:1 #ffffff);
 }
 
 #btnBrowseCSV:disabled {
-    background-color: #e5e7eb;
-    border: none;
+    background-color: #d2d2d2;
     color: #999;
+    border: none;
 }
 
 #widget_CSV QLineEdit:disabled {
@@ -111,7 +139,31 @@
     border: none;
 }
 
-*[class=&quot;button-normal&quot;] {
+
+QPushButton[class=&quot;button-green&quot;] {
+    border: 1px solid #0a5128;
+    border-radius: 15px;
+    padding: 0px 10px 0px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #1ebd5d, stop:1 #107f3f);
+    color: #FFF;
+    font: 10pt &quot;Inter SemiBold&quot;;
+}
+
+QPushButton[class=&quot;button-green&quot;]:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #2ecc71, stop:1 #27AE60);
+}
+
+QPushButton[class=&quot;button-green&quot;]:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #0b572a, stop:1 #129046);
+}
+
+QPushButton[class=&quot;button-green&quot;]:disabled {
+    background: #a7f3d0;
+    border: 1px solid #6ee7b7;
+    color: #098f69;
+}
+
+QPushButton[class=&quot;button-normal&quot;] {
     color: #000000;
     font: 10pt &quot;Inter&quot;;
     border: 1px solid #9a9996;
@@ -119,42 +171,76 @@
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #ffffff, stop:1 #d8ecf6);
 }
 
-*[class=&quot;button-normal&quot;]:hover {
+QPushButton[class=&quot;button-normal&quot;]:hover {
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #ffffff, stop:1 #f2f6f8);
 }
 
-*[class=&quot;button-normal&quot;]:pressed {
+QPushButton[class=&quot;button-normal&quot;]:pressed {
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #dce5e9, stop:1 #ffffff);
 }
 
-*[class=&quot;button-normal&quot;]:disabled {
+QPushButton[class=&quot;button-normal&quot;]:disabled {
     color: #aeaeae;
     border: 1px solid #dcdcdc;
     background: #f5f5f5;
 }
 
-QPushButton[class=&quot;button-green&quot;] {
-    border: 1px solid #059669;
-    border-radius: 15px;
-    padding: 0px 10px;
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #10b981, stop:1 #059669);
-    color: #ffffff;
-    font: 10pt &quot;Inter SemiBold&quot;;
+
+
+QScrollBar:vertical {
+    border: none;
+    background: #ffffff;
+    width: 8px;
+    margin: 0px;
+    border-radius: 4px;
 }
 
-QPushButton[class=&quot;button-green&quot;]:hover {
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #34d399, stop:1 #10b981);
+QScrollBar::handle:vertical {
+    background: #7a7a7a;
+    min-height: 20px;
+    border-radius: 4px;
 }
 
-QPushButton[class=&quot;button-green&quot;]:pressed {
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #047857, stop:1 #059669); 
+QScrollBar::handle:vertical:hover {
+    background: #574939;
 }
 
-QPushButton[class=&quot;button-green&quot;]:disabled {
-    background: #a7f3d0;
-    color: #065f46;
-    opacity: 0.6;
+QScrollBar:horizontal {
+    border: none;
+    background: #ffffff;
+    height: 10px;
+    margin: 0px;
+    border-radius: 5px;
 }
+
+QScrollBar::handle:horizontal {
+    background: #7a7a7a;
+    min-width: 20px;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background: #574939;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical,
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal {
+    border: none;
+    background: none;
+    width: 0px;
+    height: 0px;
+}
+
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical,
+QScrollBar::add-page:horizontal,
+QScrollBar::sub-page:horizontal {
+    background: none;
+}
+
+
 
 *[class=&quot;input-field&quot;] {
     background-color: transparent;
@@ -170,6 +256,20 @@ QPushButton[class=&quot;button-green&quot;]:disabled {
     color: #1f2937;
 }
 
+QLineEdit:focus {
+    border: 1px solid #2563eb;
+}
+
+QLineEdit:hover {
+    border: 1px solid #3b82f6;
+}
+
+*[class=&quot;input-field&quot;] QLineEdit:disabled {
+    background-color: #f3f4f6;
+    border: none;
+    color: #999;
+}
+
 *[class=&quot;input-field&quot;] QLabel {
     background-color: #d2d2d2;
     border-left: 1px solid #999;
@@ -182,53 +282,14 @@ QPushButton[class=&quot;button-green&quot;]:disabled {
     color: #000000;
 }
 
-*[class=&quot;input-field&quot;] QLabel:disabled,
-#label_17:disabled,
-#label_24:disabled {
+*[class=&quot;input-field&quot;] QLabel:disabled {
     color: #999;
     border: none;
 }
 
-QProgressBar {
-    border-radius: 10px;
-    background-color: white;
-}
 
-QProgressBar::chunk {
-    background-color: #007BFF;
-    border-radius: 10px;
-}
 
-*[class=&quot;input-field&quot;] QPushButton:disabled, 
-*[class=&quot;input-field&quot;] QLineEdit:disabled, 
-*[class=&quot;input-field&quot;] QComboBox:disabled {
-    background-color: #f3f4f6;
-    border: none;
-    color: #999;
-}
-
-QRadioButton {
-    color: #1f2937;
-    spacing: 8px;
-    padding: 0px 10px;
-    background: transparent;
-    font: 10pt &quot;Inter&quot;;
-}
-
-QRadioButton::indicator {
-    background: #ffffff;
-    border: 2px solid #999;
-    min-width: 14px;
-    min-height: 14px;
-    border-radius: 7px;
-}
-
-QRadioButton::indicator:checked {
-    border-color: #93c5fd;
-    background-color: #2563eb;
-}
-
-QComboBox {
+*[class=&quot;input-field&quot;] QComboBox {
     border: 1px solid #999;
     border-left: none;
     padding: 0px 10px;
@@ -240,11 +301,11 @@ QComboBox {
     border-bottom-right-radius: 18px;
 }
 
-QComboBox:focus, QLineEdit:focus {
+QComboBox:focus {
     border: 1px solid #2563eb;
 }
 
-QComboBox:hover, QLineEdit:hover {
+QComboBox:hover {
     border: 1px solid #3b82f6;
 }
 
@@ -273,7 +334,7 @@ QComboBox QAbstractItemView {
 }
 
 QComboBox QAbstractItemView::item {
-    padding: 0px 15px;
+    padding: 4px 15px;
     border-radius: 4px;
     color: #1f2937;
 }
@@ -299,6 +360,59 @@ QComboBox::down-arrow:disabled {
     image: url(:/Images/Images/caret-down-disabled.png);
 }
 
+
+
+QToolTip {
+    background-color: #dff6ff;
+    color: #1f2937;
+    border: 1px solid #d1d5db;
+    padding: 4px 6px;
+    border-radius: 0px;
+    font: 10pt &quot;Inter&quot;;
+}
+
+
+#label_17:disabled,
+#label_24:disabled {
+    color: #999;
+    border: none;
+}
+
+
+QProgressBar {
+    border-radius: 10px;
+    background-color: white;
+}
+
+QProgressBar::chunk {
+    background-color: #007BFF;
+    border-radius: 10px;
+}
+
+
+
+QRadioButton {
+    color: #1f2937;
+    spacing: 8px;
+    padding: 0px 10px;
+    background: transparent;
+    font: 10pt &quot;Inter&quot;;
+}
+
+QRadioButton::indicator {
+    background: #ffffff;
+    border: 2px solid #999;
+    min-width: 14px;
+    min-height: 14px;
+    border-radius: 7px;
+}
+
+QRadioButton::indicator:checked {
+    border-color: #93c5fd;
+    background-color: #2563eb;
+}
+
+
 QSpinBox {
     font: 10pt &quot;Inter Medium&quot;;
     height: 30px;
@@ -318,7 +432,8 @@ QSpinBox:hover {
     border: 1px solid #3b82f6;
 }
 
-QSpinBox::up-button, QSpinBox::down-button {
+QSpinBox::up-button,
+QSpinBox::down-button {
     subcontrol-origin: border;
     width: 8px;
     height: 8px;
@@ -348,22 +463,13 @@ QSpinBox::down-arrow {
     height: 8px;
 }
 
-#btnMinimize {
-    border-radius: 12px;
-    background-color: transparent;
+QScrollArea {
+    border: none;
+    background: transparent;
 }
 
-#btnMinimize:hover {
-    background-color: #f8e45c;
-}
-
-#btnClose {
-    border-radius: 12px;
-    background-color: transparent;
-}
-
-#btnClose:hover {
-    background-color: #f66151;
+QScrollArea #scrollAreaWidgetContents {
+    background: transparent;
 }</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout_5">
@@ -600,52 +706,7 @@ QSpinBox::down-arrow {
       <item>
        <widget class="QScrollArea" name="scrollArea">
         <property name="styleSheet">
-         <string notr="true">#scrollAreaWidgetContents {
-	background: transparent;
-}
-
-QScrollArea { 
-    border: none;
-    border-radius: 20px;
-    background: transparent;
-}
-
-QScrollBar:vertical {
-    width: 10px;
-    margin: 0px;
-    border: none;
-    border-radius: 5px;
-    background: #ffffff;
-}
-
-QScrollBar::handle:vertical {
-    min-height: 20px;
-    border-radius: 5px;
-    background: #7a7a7a;
-}
-
-QScrollBar::handle:vertical:hover {
-    background: #574939;
-}
-
-QScrollBar::add-line:vertical, 
-QScrollBar::sub-line:vertical {
-    width: 0px;
-    height: 0px;
-    border: none;
-    background: none;
-}
-
-QScrollBar::add-page:vertical, 
-QScrollBar::sub-page:vertical {
-    background: none;
-}
-
-QScrollArea QWidget #qt_scrollarea_corner {
-    background: transparent;
-    border: none;
-}
-</string>
+         <string notr="true"/>
         </property>
         <property name="horizontalScrollBarPolicy">
          <enum>Qt::ScrollBarAlwaysOff</enum>
@@ -657,8 +718,8 @@ QScrollArea QWidget #qt_scrollarea_corner {
          <property name="geometry">
           <rect>
            <x>0</x>
-           <y>-9</y>
-           <width>836</width>
+           <y>0</y>
+           <width>838</width>
            <height>815</height>
           </rect>
          </property>

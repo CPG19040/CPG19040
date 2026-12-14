@@ -763,7 +763,7 @@ class Controller:
             self.ui.label_contact_person.setText(f"{contact_person}")
             self.ui.label_contact_number.setText(contact_num)
 
-            self.app.utility.animate_slide(self.ui.sub_info_panel, show=False, direction="right")
+            self.app.utility.animate_slide(self.ui.InformationPanel, show=False, direction="right")
 
             return
 
@@ -808,7 +808,7 @@ class Controller:
         full_address = ", ".join(p for p in addr_parts if p)
         self.ui.label_full_address.setText(full_address)
 
-        self.app.utility.animate_slide(self.ui.sub_info_panel, show=True, direction="right")
+        self.app.utility.animate_slide(self.ui.InformationPanel, show=True, direction="right")
 
     def edit_student(self, user):
         student_id = self.ui.label_studentId.text().strip()

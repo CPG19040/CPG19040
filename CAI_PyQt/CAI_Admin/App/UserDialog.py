@@ -260,6 +260,18 @@ class AddUserDialog(QDialog, Ui_AddNewUserDialog):
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
         self.setMouseTracking(True)
 
+        combo_boxes = [
+            self.comboBox_position,
+            self.comboBox_Region,
+            self.comboBox_Province,
+            self.comboBox_City,
+            self.comboBox_Barangay
+        ]
+
+        for cmb in combo_boxes:
+            cmb.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+            cmb.wheelEvent = lambda event: event.ignore()
+
         self.btnMinimize.clicked.connect(self.showMinimized)
         self.btnClose.clicked.connect(self.reject)
 
@@ -490,6 +502,18 @@ class EditUserDialog(QDialog, Ui_EditUserDialog):
         self.setWindowFlags(Qt.WindowType.FramelessWindowHint)
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
         self.setMouseTracking(True)
+
+        combo_boxes = [
+            self.comboBox_position,
+            self.comboBox_Region,
+            self.comboBox_Province,
+            self.comboBox_City,
+            self.comboBox_Barangay
+        ]
+
+        for cmb in combo_boxes:
+            cmb.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+            cmb.wheelEvent = lambda event: event.ignore()
 
         self.btnMinimize.clicked.connect(self.showMinimized)
         self.btnClose.clicked.connect(self.reject)

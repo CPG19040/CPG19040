@@ -127,6 +127,61 @@ QLineEdit:hover {
 
 
 
+QScrollBar:vertical {
+    border: none;
+    background: #ffffff;
+    width: 8px;
+    margin: 0px;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical {
+    background: #7a7a7a;
+    min-height: 20px;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #574939;
+}
+
+QScrollBar:horizontal {
+    border: none;
+    background: #ffffff;
+    height: 10px;
+    margin: 0px;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:horizontal {
+    background: #7a7a7a;
+    min-width: 20px;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background: #574939;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical,
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal {
+    border: none;
+    background: none;
+    width: 0px;
+    height: 0px;
+}
+
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical,
+QScrollBar::add-page:horizontal,
+QScrollBar::sub-page:horizontal {
+    background: none;
+}
+
+
+
 *[class=&quot;input-field&quot;] QComboBox {
     border: 1px solid #999;
     border-left: none;
@@ -172,7 +227,7 @@ QComboBox QAbstractItemView {
 }
 
 QComboBox QAbstractItemView::item {
-    padding: 0px 15px;
+    padding: 4px 15px;
     border-radius: 4px;
     color: #1f2937;
 }
@@ -218,9 +273,9 @@ QPushButton[class=&quot;button-green&quot;]:pressed {
 }
 
 QPushButton[class=&quot;button-green&quot;]:disabled {
-    background: #A5D6A7;
-    color: #E8F5E9;
-    opacity: 0.6;
+    background: #a7f3d0;
+    border: 1px solid #6ee7b7;
+    color: #098f69;
 }
 
 QPushButton[class=&quot;button-normal&quot;] {
@@ -246,9 +301,29 @@ QPushButton[class=&quot;button-normal&quot;]:disabled {
 }
 
 
+
+QToolTip {
+    background-color: #dff6ff;
+    color: #1f2937;
+    border: 1px solid #d1d5db;
+    padding: 4px 6px;
+    border-radius: 0px;
+    font: 10pt &quot;Inter&quot;;
+}
+
+
 #line_1,
 #line_2 {
     background-color: #deddda;
+}
+
+QScrollArea {
+    border: none;
+    background: transparent;
+}
+
+QScrollArea #scrollAreaWidgetContents {
+    background: transparent;
 }</string>
   </property>
   <property name="modal">
@@ -500,52 +575,7 @@ QPushButton[class=&quot;button-normal&quot;]:disabled {
       <item>
        <widget class="QScrollArea" name="scrollArea">
         <property name="styleSheet">
-         <string notr="true">#scrollAreaWidgetContents {
-	background: transparent;
-}
-
-QScrollArea { 
-    border: none;
-    border-radius: 20px;
-    background: transparent;
-}
-
-QScrollBar:vertical {
-    width: 10px;
-    margin: 0px;
-    border: none;
-    border-radius: 5px;
-    background: #ffffff;
-}
-
-QScrollBar::handle:vertical {
-    min-height: 20px;
-    border-radius: 5px;
-    background: #7a7a7a;
-}
-
-QScrollBar::handle:vertical:hover {
-    background: #574939;
-}
-
-QScrollBar::add-line:vertical, 
-QScrollBar::sub-line:vertical {
-    width: 0px;
-    height: 0px;
-    border: none;
-    background: none;
-}
-
-QScrollBar::add-page:vertical, 
-QScrollBar::sub-page:vertical {
-    background: none;
-}
-
-QScrollArea QWidget #qt_scrollarea_corner {
-    background: transparent;
-    border: none;
-}
-</string>
+         <string notr="true"/>
         </property>
         <property name="horizontalScrollBarPolicy">
          <enum>Qt::ScrollBarAlwaysOff</enum>
@@ -557,8 +587,8 @@ QScrollArea QWidget #qt_scrollarea_corner {
          <property name="geometry">
           <rect>
            <x>0</x>
-           <y>-37</y>
-           <width>756</width>
+           <y>0</y>
+           <width>758</width>
            <height>738</height>
           </rect>
          </property>
@@ -1008,6 +1038,9 @@ QScrollArea QWidget #qt_scrollarea_corner {
                        <width>16777215</width>
                        <height>36</height>
                       </size>
+                     </property>
+                     <property name="focusPolicy">
+                      <enum>Qt::StrongFocus</enum>
                      </property>
                      <property name="styleSheet">
                       <string notr="true"/>

@@ -136,15 +136,15 @@ class Light_Theme:
         QScrollBar:vertical {
             border: none;
             background: #ffffff;
-            width: 10px;
+            width: 8px;
             margin: 0px;
-            border-radius: 5px;
+            border-radius: 4px;
         }
 
         QScrollBar::handle:vertical {
             background: #7a7a7a;
             min-height: 20px;
-            border-radius: 5px;
+            border-radius: 4px;
         }
 
         QScrollBar::handle:vertical:hover {
@@ -1106,6 +1106,8 @@ class Light_Theme:
 
         """ + buttons + """
 
+        """ + scrollbar + """
+
         """ + input_field + """
 
         """ + combo_box_input_field + """
@@ -1170,6 +1172,15 @@ class Light_Theme:
             width: 8px;
             height: 8px;
         }
+
+        QScrollArea {
+            border: none;
+            background: transparent;
+        }
+
+        QScrollArea #scrollAreaWidgetContents {
+            background: transparent;
+        }
     """
 
     editStudent = """
@@ -1197,6 +1208,8 @@ class Light_Theme:
         }
 
         """ + buttons + """
+
+        """ + scrollbar + """
 
         """ + input_field + """
 
@@ -1266,6 +1279,15 @@ class Light_Theme:
             image: url(:/Images/Images/caret-down.png);
             width: 8px;
             height: 8px;
+        }
+
+        QScrollArea {
+            border: none;
+            background: transparent;
+        }
+
+        QScrollArea #scrollAreaWidgetContents {
+            background: transparent;
         }
     """
 
@@ -1443,6 +1465,8 @@ class Light_Theme:
 
         """ + input_field + """
 
+        """ + scrollbar + """
+
         """ + combo_box_input_field + """
 
         """ + buttons + """
@@ -1452,6 +1476,15 @@ class Light_Theme:
         #line_1,
         #line_2 {
             background-color: #deddda;
+        }
+
+        QScrollArea {
+            border: none;
+            background: transparent;
+        }
+
+        QScrollArea #scrollAreaWidgetContents {
+            background: transparent;
         }
     """
 
@@ -2075,16 +2108,16 @@ class Dark_Theme:
 
     scroll_bar = """
         QScrollBar:vertical {
-            width: 10px;
+            width: 8px;
             margin: 0px;
             border: none;
-            border-radius: 5px;
+            border-radius: 4px;
             background: #18181a;
         }
 
         QScrollBar::handle:vertical {
             min-height: 20px;
-            border-radius: 5px;
+            border-radius: 4px;
             background: #4a4a50;
         }
 
@@ -3048,6 +3081,8 @@ class Dark_Theme:
 
         """ + buttons + """
 
+        """ + scroll_bar + """
+
         """ + input_field + """
 
         """ + combo_box_input_field + """
@@ -3112,6 +3147,15 @@ class Dark_Theme:
             width: 8px;
             height: 8px;
         }
+
+        QScrollArea {
+            border: none;
+            background: transparent;
+        }
+
+        QScrollArea #scrollAreaWidgetContents {
+            background: transparent;
+        }
     """
 
     editStudent = """
@@ -3139,6 +3183,8 @@ class Dark_Theme:
         }
 
         """ + buttons + """
+
+        """ + scroll_bar + """
 
         """ + input_field + """
 
@@ -3214,6 +3260,15 @@ class Dark_Theme:
             image: url(:/Images/Images/caret-down.png);
             width: 8px;
             height: 8px;
+        }
+
+        QScrollArea {
+            border: none;
+            background: transparent;
+        }
+
+        QScrollArea #scrollAreaWidgetContents {
+            background: transparent;
         }
     """
 
@@ -3390,6 +3445,8 @@ class Dark_Theme:
 
         """ + input_field + """
 
+        """ + scroll_bar + """
+
         """ + combo_box_input_field + """
 
         """ + buttons + """
@@ -3398,6 +3455,15 @@ class Dark_Theme:
 
         #line_1 {
             background-color: #2d2d2d;
+        }
+
+        QScrollArea {
+            border: none;
+            background: transparent;
+        }
+
+        QScrollArea #scrollAreaWidgetContents {
+            background: transparent;
         }
     """
 
