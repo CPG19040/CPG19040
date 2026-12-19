@@ -1,3 +1,4 @@
+from functools import partial
 import os, csv, base64
 
 # PyQt Imports
@@ -10,7 +11,7 @@ from shiboken6 import isValid
 from App.FormHome import Ui_Home
 from App.Style import Light_Theme, Dark_Theme
 from App.Login import Login
-from App.Tools import CardStudent, CircularProgress, Utility, CustomMessageBox, CrossPlatformPrinter, CardRanking
+from App.Tools import CardStudent, CircularProgress, ClickFilter, Utility, CustomMessageBox, CrossPlatformPrinter, CardRanking
 from App.CRUDTools import DatabaseTools
 from App.Report import StudentListReporter, QuizReporter
 from App.Logger import setup_logger
@@ -270,6 +271,24 @@ class Controller:
             self.ui.btnUserName.setIcon(pic)
 
         self.app.focusChanged.connect(self.on_txtsearch_focus)
+            
+        dashboard_widgets = [
+            (1, self.ui.btnStudentList, self.ui.widget_student),
+            (2, self.ui.btnLesson, self.ui.widget_lessons),
+            (6, self.ui.btnUsers, self.ui.widget_teachers)
+        ]
+
+        def click_widget(btn, idx):
+            btn.setChecked(True)
+            self.handle_nav_click(idx)
+            if idx == 6:
+                self.ui.txt_search_user.setText("teacher")
+
+        for widgets in dashboard_widgets:
+            idx, btn, widget = widgets
+            click_filter = ClickFilter(widget)
+            widget.installEventFilter(click_filter)
+            click_filter.clicked.connect(partial(click_widget, btn, idx))
 
         # Student List
         self.ui.btnRefreshSY.clicked.connect(self.get_dynamic_grading_period_dates)
@@ -564,6 +583,7 @@ class Controller:
             self.handle_report_student_idv()
 
         elif index == 6: # Users
+            self.ui.txt_search_user.clear()
             self.displayUsers()
 
         elif index == 7: # Utilities

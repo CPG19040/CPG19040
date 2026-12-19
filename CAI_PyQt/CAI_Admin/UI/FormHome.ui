@@ -1686,6 +1686,9 @@ QScrollArea QWidget #qt_scrollarea_corner {
                               <height>16777215</height>
                              </size>
                             </property>
+                            <property name="cursor">
+                             <cursorShape>PointingHandCursor</cursorShape>
+                            </property>
                             <property name="styleSheet">
                              <string notr="true">#widget_student {
 	border: 1px solid #64bbb6;
@@ -1806,6 +1809,9 @@ QScrollArea QWidget #qt_scrollarea_corner {
                               <width>220</width>
                               <height>16777215</height>
                              </size>
+                            </property>
+                            <property name="cursor">
+                             <cursorShape>PointingHandCursor</cursorShape>
                             </property>
                             <property name="styleSheet">
                              <string notr="true">#widget_lessons {
@@ -1930,6 +1936,9 @@ QScrollArea QWidget #qt_scrollarea_corner {
                               <width>220</width>
                               <height>16777215</height>
                              </size>
+                            </property>
+                            <property name="cursor">
+                             <cursorShape>PointingHandCursor</cursorShape>
                             </property>
                             <property name="styleSheet">
                              <string notr="true">#widget_teachers {
@@ -3052,8 +3061,8 @@ QLabel {
                      <rect>
                       <x>0</x>
                       <y>0</y>
-                      <width>705</width>
-                      <height>600</height>
+                      <width>100</width>
+                      <height>30</height>
                      </rect>
                     </property>
                     <layout class="QGridLayout" name="gridLayout_stud_card"/>
@@ -3121,8 +3130,8 @@ QLabel {
                      <rect>
                       <x>0</x>
                       <y>0</y>
-                      <width>260</width>
-                      <height>669</height>
+                      <width>250</width>
+                      <height>662</height>
                      </rect>
                     </property>
                     <layout class="QVBoxLayout" name="verticalLayout_9">
@@ -4990,8 +4999,8 @@ QPushButton:hover {
                      <rect>
                       <x>0</x>
                       <y>0</y>
-                      <width>18</width>
-                      <height>18</height>
+                      <width>100</width>
+                      <height>30</height>
                      </rect>
                     </property>
                     <layout class="QVBoxLayout" name="verticalLayout_13"/>
@@ -5033,8 +5042,8 @@ QPushButton:hover {
                      <rect>
                       <x>0</x>
                       <y>0</y>
-                      <width>18</width>
-                      <height>18</height>
+                      <width>100</width>
+                      <height>30</height>
                      </rect>
                     </property>
                     <layout class="QVBoxLayout" name="verticalLayout_12"/>
@@ -5054,8 +5063,8 @@ QPushButton:hover {
                      <rect>
                       <x>0</x>
                       <y>0</y>
-                      <width>18</width>
-                      <height>18</height>
+                      <width>100</width>
+                      <height>30</height>
                      </rect>
                     </property>
                     <layout class="QVBoxLayout" name="verticalLayout_11"/>

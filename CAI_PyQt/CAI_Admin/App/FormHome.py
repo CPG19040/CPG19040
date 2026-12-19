@@ -968,6 +968,7 @@ class Ui_Home(object):
         self.widget_student.setObjectName(u"widget_student")
         self.widget_student.setMinimumSize(QSize(220, 0))
         self.widget_student.setMaximumSize(QSize(220, 16777215))
+        self.widget_student.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         self.widget_student.setStyleSheet(u"#widget_student {\n"
 "	border: 1px solid #64bbb6;\n"
 "	border-radius: 20px;\n"
@@ -1040,6 +1041,7 @@ class Ui_Home(object):
         self.widget_lessons.setObjectName(u"widget_lessons")
         self.widget_lessons.setMinimumSize(QSize(220, 0))
         self.widget_lessons.setMaximumSize(QSize(220, 16777215))
+        self.widget_lessons.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         self.widget_lessons.setStyleSheet(u"#widget_lessons {\n"
 "	border-radius: 20px;\n"
 "	border: 1px solid #da75d7;\n"
@@ -1107,6 +1109,7 @@ class Ui_Home(object):
         self.widget_teachers.setObjectName(u"widget_teachers")
         self.widget_teachers.setMinimumSize(QSize(220, 0))
         self.widget_teachers.setMaximumSize(QSize(220, 16777215))
+        self.widget_teachers.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         self.widget_teachers.setStyleSheet(u"#widget_teachers {\n"
 "	border-radius: 20px;\n"
 "	border: 1px solid #ffbe6f;\n"
@@ -1583,7 +1586,7 @@ class Ui_Home(object):
         self.scrollArea_classlist.setAlignment(Qt.AlignHCenter|Qt.AlignTop)
         self.container = QWidget()
         self.container.setObjectName(u"container")
-        self.container.setGeometry(QRect(0, 0, 705, 600))
+        self.container.setGeometry(QRect(0, 0, 100, 30))
         self.gridLayout_stud_card = QGridLayout(self.container)
         self.gridLayout_stud_card.setObjectName(u"gridLayout_stud_card")
         self.scrollArea_classlist.setWidget(self.container)
@@ -1615,7 +1618,7 @@ class Ui_Home(object):
         self.scrollArea.setWidgetResizable(True)
         self.scrollAreaWidgetContents_6 = QWidget()
         self.scrollAreaWidgetContents_6.setObjectName(u"scrollAreaWidgetContents_6")
-        self.scrollAreaWidgetContents_6.setGeometry(QRect(0, 0, 260, 669))
+        self.scrollAreaWidgetContents_6.setGeometry(QRect(0, 0, 250, 662))
         self.verticalLayout_9 = QVBoxLayout(self.scrollAreaWidgetContents_6)
         self.verticalLayout_9.setObjectName(u"verticalLayout_9")
         self.label_16 = QLabel(self.scrollAreaWidgetContents_6)
@@ -2333,7 +2336,7 @@ class Ui_Home(object):
         self.scrollArea_tf.setWidgetResizable(True)
         self.scrollAreaWidgetContents_4 = QWidget()
         self.scrollAreaWidgetContents_4.setObjectName(u"scrollAreaWidgetContents_4")
-        self.scrollAreaWidgetContents_4.setGeometry(QRect(0, 0, 18, 18))
+        self.scrollAreaWidgetContents_4.setGeometry(QRect(0, 0, 100, 30))
         self.verticalLayout_13 = QVBoxLayout(self.scrollAreaWidgetContents_4)
         self.verticalLayout_13.setObjectName(u"verticalLayout_13")
         self.scrollArea_tf.setWidget(self.scrollAreaWidgetContents_4)
@@ -2359,7 +2362,7 @@ class Ui_Home(object):
         self.scrollArea_mc.setWidgetResizable(True)
         self.scrollAreaWidgetContents_3 = QWidget()
         self.scrollAreaWidgetContents_3.setObjectName(u"scrollAreaWidgetContents_3")
-        self.scrollAreaWidgetContents_3.setGeometry(QRect(0, 0, 18, 18))
+        self.scrollAreaWidgetContents_3.setGeometry(QRect(0, 0, 100, 30))
         self.verticalLayout_12 = QVBoxLayout(self.scrollAreaWidgetContents_3)
         self.verticalLayout_12.setObjectName(u"verticalLayout_12")
         self.scrollArea_mc.setWidget(self.scrollAreaWidgetContents_3)
@@ -2372,7 +2375,7 @@ class Ui_Home(object):
         self.scrollArea_id.setWidgetResizable(True)
         self.scrollAreaWidgetContents_2 = QWidget()
         self.scrollAreaWidgetContents_2.setObjectName(u"scrollAreaWidgetContents_2")
-        self.scrollAreaWidgetContents_2.setGeometry(QRect(0, 0, 18, 18))
+        self.scrollAreaWidgetContents_2.setGeometry(QRect(0, 0, 100, 30))
         self.verticalLayout_11 = QVBoxLayout(self.scrollAreaWidgetContents_2)
         self.verticalLayout_11.setObjectName(u"verticalLayout_11")
         self.scrollArea_id.setWidget(self.scrollAreaWidgetContents_2)

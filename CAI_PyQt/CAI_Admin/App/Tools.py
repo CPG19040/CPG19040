@@ -5,7 +5,7 @@ from phonenumbers import AsYouTypeFormatter
 
 from PySide6.QtWidgets import QApplication, QFileDialog, QWidget, QMainWindow, QDialog, QComboBox, QLineEdit
 from PySide6.QtGui import QPixmap, QPainter, QColor, QPen, QPainterPath, QFont, QRegularExpressionValidator
-from PySide6.QtCore import QBuffer, QIODevice, QSettings, Qt, Signal, QDate, QUrl, QRectF, QPoint, QPropertyAnimation, QEasingCurve, QFile, QRegularExpression
+from PySide6.QtCore import QBuffer, QEvent, QIODevice, QObject, QSettings, Qt, Signal, QDate, QUrl, QRectF, QPoint, QPropertyAnimation, QEasingCurve, QFile, QRegularExpression
 from PySide6.QtWebEngineWidgets import QWebEngineView
 
 from App.Logger import setup_logger
@@ -470,6 +470,34 @@ class Utility:
         line_edit.blockSignals(False)
 
         line_edit.setMaxLength(16)
+
+
+class ClickFilter(QObject):
+    clicked = Signal()
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self._pressed_inside = False
+
+    def eventFilter(self, obj, event):
+        etype = event.type()
+
+        if etype == QEvent.Type.MouseButtonPress and event.button() == Qt.MouseButton.LeftButton:
+            if hasattr(obj, "rect"):
+                self._pressed_inside = obj.rect().contains(event.position().toPoint())
+
+        elif etype == QEvent.Type.MouseButtonRelease and event.button() == Qt.MouseButton.LeftButton:
+            was_pressed_inside = self._pressed_inside
+            self._pressed_inside = False
+            if was_pressed_inside and hasattr(obj, "rect"):
+                if obj.rect().contains(event.position().toPoint()):
+                    self.clicked.emit()
+                    return True
+
+        elif etype == QEvent.Type.Leave:
+            self._pressed_inside = False
+
+        return super().eventFilter(obj, event)
 
 
 
