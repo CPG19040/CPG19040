@@ -680,9 +680,7 @@ class QuizCreatorDialog(QDialog, Ui_QuizCreatorDialog):
             self.record_id, self.record_mc, self.record_tf, _, _, _ = quiz.retrieve_quiz(q_num, g_period, lesson_id, diff_level)
 
         self.save_shortcut = QShortcut(QKeySequence("Ctrl+S"), self)
-
         self.itemsToRemove = []
-
         self.count_id = self.count_mc = self.count_tf = 0
         self.easy_count = self.average_count = self.hard_count = 0
 
@@ -1045,10 +1043,11 @@ class QuizCreatorDialog(QDialog, Ui_QuizCreatorDialog):
     def clear_layout(self, layout):
         """Helper to safely remove all widgets from a layout."""
         while layout.count():
-            child  = layout.takeAt(0)
+            child = layout.takeAt(0)
+            if child is None:
+                continue
             widget = child.widget()
-
-            if widget:
+            if widget is not None:
                 widget.setParent(None)
                 widget.deleteLater()
 

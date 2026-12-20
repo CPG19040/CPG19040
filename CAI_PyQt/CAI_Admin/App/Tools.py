@@ -629,10 +629,23 @@ class CardStudent(QWidget, Ui_CardStudent):
 
     def set_selected(self, selected: bool):
         """Updates property and forces style re-evaluation."""
-        if self.property("selected") != selected:
-            self.Card.setProperty("selected", selected)
-            self.style().unpolish(self.Card)
-            self.style().polish(self.Card)
+        is_selected = bool(selected)
+        
+        if self.property("selected") != is_selected:
+            self.setProperty("selected", is_selected)
+
+            if hasattr(self, "Card") and self.Card is not None:
+                self.Card.setProperty("selected", is_selected)
+                style = self.Card.style()
+                if style is not None:
+                    style.unpolish(self.Card)
+                    style.polish(self.Card)
+                self.Card.update()
+
+            style = self.style()
+            if style is not None:
+                style.unpolish(self)
+                style.polish(self)
             self.update()
 
 

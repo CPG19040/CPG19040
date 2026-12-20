@@ -210,8 +210,6 @@ class Controller:
             self.ui.txt_search_score_idv
         ]
 
-        # self.home_win.search_widgets = self.search_widgets
-
         for widget in self.home_win.search_widgets:
             parentWidget = widget.parentWidget()
             parentWidget.setProperty("_hover", False)
@@ -873,7 +871,11 @@ class Controller:
 
     def delete_student(self, user):
         # Gather all selected student IDs
-        selected_ids = [card.label_studentid.text() for card in self.cards if card.property("selected")]
+        selected_ids = [
+            card.label_studentid.text()
+            for card in self.cards
+            if isValid(card) and bool(card.property("selected"))
+        ]
 
         if not selected_ids:
             CustomMessageBox.warning(self.home_win, "Warning", "Please select at least one student card to delete.")
